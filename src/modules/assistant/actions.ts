@@ -1,7 +1,6 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { createClient } from '@/lib/db/supabase-server';
@@ -72,16 +71,20 @@ const NOT_A_SOURCE = /^(propose_|web_search$|read_web_page$)/;
 
 type AskResult = { error: string } | { conversationId: string; reply: AskReply };
 
-export async function askAction(_prev: FormState, formData: FormData): Promise<FormState> {
+/** What the chat form gets back: the conversation to show. */
+export type AskFormState = FormState & { conversationId?: string };
+
+/**
+ * No redirect or revalidate here: either renders the chat page inside this same request, and on Cloudflare
+ * Workers (50 requests per invocation) that failed right after the answer. The form opens or refreshes the page
+ * itself, in a request of its own.
+ */
+export async function askAction(_prev: AskFormState, formData: FormData): Promise<AskFormState> {
   const parsed = askSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: 'invalidInput' };
   const result = await ask(parsed.data);
   if ('error' in result) return { error: result.error };
-  // The sidebar's chat history lives in the org layout.
-  revalidatePath(`/${parsed.data.orgSlug}`, 'layout');
-  if (!parsed.data.conversationId)
-    redirect(`/${parsed.data.orgSlug}/assistant?c=${result.conversationId}`);
-  return { ok: true };
+  return { ok: true, conversationId: result.conversationId };
 }
 
 /**

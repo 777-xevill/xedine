@@ -43,7 +43,8 @@ const QUANTITY =
   /how\s+many|number\s+of|\bqty\b|\bkoto\b|\bkoi?ta\b|\bkoyta\b|kotogulo|কত|কয়টা|কয়টি|কতগুলো/i;
 const TOP =
   /\btop\b|best[\s-]?sell|most\s+sold|sold\s+most|beshi\s+bikri|sera|সবচেয়ে\s*বেশি|সেরা/i;
-const SALES = /\bsales?\b|revenue|turnover|\bbikri\b|বিক্রি|\btaka\b|টাকা/i;
+const SALES =
+  /\bsales?\b|revenue|turnover|\bbikri\b|বিক্রি|\btaka\b|টাকা|\bsell\s+(hoi?se|hoyeche|holo|hocche)\b/i;
 // Only unambiguous words: in Bangla and Banglish "kal" alone means yesterday or tomorrow.
 const TOMORROW = /tomorrow|agamis*kal|আগামীকাল/i;
 const FINDING_ID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i;

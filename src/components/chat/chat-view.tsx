@@ -2,13 +2,14 @@
 
 import { ShieldCheck, Sparkles } from 'lucide-react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { flushSync } from 'react-dom';
 import { Badge } from '@/components/ui/badge';
 import { Alert } from '@/components/ui/form';
 import { cn } from '@/lib/utils';
-import { askAction, type AskReply } from '@/modules/assistant/actions';
+import { askAction, type AskFormState, type AskReply } from '@/modules/assistant/actions';
 import { initialState } from '@/modules/tenancy/form-state';
 import {
   ActionList,
@@ -44,7 +45,23 @@ export interface ChatMessage {
  * once and restored if the ask fails.
  */
 function useAsk(formRef: React.RefObject<HTMLFormElement | null>, initialQuestion = '') {
-  const [state, formAction, pending] = React.useActionState(askAction, initialState);
+  const router = useRouter();
+  const [state, formAction, pending] = React.useActionState(
+    async (prev: AskFormState, formData: FormData) => {
+      const next = await askAction(prev, formData);
+      const id = next.conversationId;
+      // Inside a transition, so the question stays on screen until the page with the answer is there.
+      if (id)
+        React.startTransition(() => {
+          if (formData.get('conversationId') !== id)
+            router.push(`/${String(formData.get('orgSlug'))}/assistant?c=${id}`);
+          // The sidebar's chat history lives in the org layout.
+          router.refresh();
+        });
+      return next;
+    },
+    initialState,
+  );
   const [value, setValue] = React.useState(initialQuestion);
   const [inFlight, setInFlight] = React.useState('');
   const [prevPending, setPrevPending] = React.useState(pending);

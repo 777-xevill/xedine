@@ -315,7 +315,6 @@ const GROQ_FALLBACKS = (model: unknown): string[] =>
         .map((m) => m.trim())
         .filter((m) => m && m !== model)
     : GROQ_TEXT_MODELS.filter((m) => m !== model);
-const GROQ_FALLBACK_MODEL = (model: unknown) => GROQ_FALLBACKS(model)[0];
 const GROQ_VISION_MODEL = () => process.env.GROQ_VISION_MODEL ?? 'qwen/qwen3.8-27b';
 const hasImage = (body: Record<string, unknown>) =>
   JSON.stringify(body.messages).includes('"image_url"');
@@ -420,7 +419,6 @@ async function openAiComplete(
   if (p === 'groq' && hasImage(body) && body.model !== GROQ_VISION_MODEL())
     body = forModel(body, GROQ_VISION_MODEL());
   if (p === 'groq' && body.model === GROQ_VISION_MODEL()) body = visionBudget(body);
-  const fallback = GROQ_FALLBACK_MODEL(body.model);
   /** The model, then (Groq, text) each other text model on a 429; and the soonest reset among the refusals. */
   const round = async (): Promise<{ res: Response; waitMs: number | null }> => {
     const first = await post(w, body);
@@ -452,16 +450,15 @@ async function openAiComplete(
   }
   // A 400 from Groq is usually the model writing a tool call it cannot parse (it differs per model and
   // per run): the other model gets one try before the question fails.
-  if (
-    res.status === 400 &&
-    p === 'groq' &&
-    fallback &&
-    fallback !== body.model &&
-    !hasImage(body)
-  ) {
-    console.error(w.name, 400, 'retrying on', fallback);
-    const again = await post(w, forModel(body, fallback));
-    if (again.ok) res = again;
+  if (res.status === 400 && p === 'groq' && !hasImage(body)) {
+    for (const other of GROQ_FALLBACKS(body.model)) {
+      console.error(w.name, 400, 'retrying on', other);
+      const again = await post(w, forModel(body, other));
+      if (again.ok) {
+        res = again;
+        break;
+      }
+    }
   }
   if (!res.ok) {
     // Never echo the provider's error body to users; the status is enough for the logs.
@@ -685,6 +682,26 @@ export async function groundedSearch(
 }
 
 /**
+ * One question's view of the usage store: the plan and today's spend are read once, then this question's own
+ * calls are added to the figure. Every call is still cap-checked and recorded, but a Cloudflare Worker allows
+ * only 50 requests per invocation and a question with several steps ran out (2026-12-12).
+ */
+function questionUsageStore(): UsageStore {
+  let allowed: Promise<boolean> | undefined;
+  let spent: Promise<number> | undefined;
+  let added = 0;
+  return {
+    planAllowsAi: (orgId) => (allowed ??= supabaseUsageStore.planAllowsAi!(orgId)),
+    spentTodayUsdMicros: async (orgId, date) =>
+      (await (spent ??= supabaseUsageStore.spentTodayUsdMicros(orgId, date))) + added,
+    async record(row) {
+      await supabaseUsageStore.record(row);
+      added += row.costUsdMicros;
+    },
+  };
+}
+
+/**
  * The gateway on the everyday provider, or with `{ x7: true }` on X7's (ADR 0067). Both count toward the same
  * daily allowance and plan check; X7's weekly questions are counted by the assistant (`use_x7`).
  */
@@ -704,7 +721,7 @@ export function gateway(opts: { x7?: boolean } = {}) {
         x === 'anthropic'
           ? anthropicChatTransport
           : openAiChatTransport(x, x7ReasoningEffort, sticky, X7_PATIENCE),
-      store: supabaseUsageStore,
+      store: questionUsageStore(),
       config: {
         models: { assistant: model, fast: model },
         rates: { ...RATES, ...extraRates() },
@@ -720,7 +737,7 @@ export function gateway(opts: { x7?: boolean } = {}) {
     transport: p === 'anthropic' ? anthropicTransport : openAiTransport(p),
     chatTransport: p === 'anthropic' ? anthropicChatTransport : openAiChatTransport(p),
     ...(speechConfigured() ? { speechTransport: openAiSpeechTransport } : {}),
-    store: supabaseUsageStore,
+    store: questionUsageStore(),
     config: {
       models: {
         assistant: process.env.AI_MODEL_ASSISTANT ?? defaults.assistant,

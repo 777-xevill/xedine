@@ -11,6 +11,7 @@ import {
   toOpenAiMessages,
   usage,
   type OpenAiChoice,
+  toOpenAiTools,
 } from './openai';
 
 const choice = (message: OpenAiChoice['message'], finish_reason: string | null = 'stop') => ({
@@ -217,5 +218,37 @@ describe('Groq vision budget', () => {
     expect(visionBudget({ model: 'qwen', max_completion_tokens: 400 })).toMatchObject({
       max_completion_tokens: 400,
     });
+  });
+});
+
+describe('optional tool arguments (Groq refuses a null its schema does not allow)', () => {
+  const schema = {
+    type: 'object' as const,
+    properties: { window: { type: 'string', enum: ['today'] }, branch: { type: 'string' } },
+    required: ['window'],
+  };
+
+  it('lets an optional argument be null, and leaves required ones alone', () => {
+    const [tool] = toOpenAiTools([{ name: 'brief', input_schema: schema }], true);
+    expect(tool!.function.parameters).toEqual({
+      ...schema,
+      properties: {
+        window: { type: 'string', enum: ['today'] },
+        branch: { type: ['string', 'null'] },
+      },
+    });
+  });
+
+  it('drops a null argument from the reply', () => {
+    const [block] = toContentBlocks({
+      finish_reason: 'tool_calls',
+      message: {
+        content: null,
+        tool_calls: [
+          { id: '1', type: 'function', function: { name: 'brief', arguments: '{"branch":null}' } },
+        ],
+      },
+    });
+    expect((block as { input: unknown }).input).toEqual({});
   });
 });

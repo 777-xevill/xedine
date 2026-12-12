@@ -146,13 +146,44 @@ export function toOpenAiMessages(
   return out;
 }
 
-export function toOpenAiTools(tools: Anthropic.Tool[]): OpenAiTool[] {
+type JsonSchema = Record<string, unknown>;
+
+/**
+ * gpt-oss on Groq writes `"branch": null` for an optional argument it does not want, and Groq checks the call
+ * against the schema: a plain "string" there refused the whole question with a 400 (2026-12-12). So optional
+ * arguments also accept null, which `toContentBlocks` drops again.
+ */
+function acceptNulls(schema: JsonSchema): JsonSchema {
+  const items = schema.items as JsonSchema | undefined;
+  const properties = schema.properties as Record<string, JsonSchema> | undefined;
+  if (items) return { ...schema, items: acceptNulls(items) };
+  if (!properties) return schema;
+  const required = new Set((schema.required as string[] | undefined) ?? []);
+  return {
+    ...schema,
+    properties: Object.fromEntries(
+      Object.entries(properties).map(([name, property]) => {
+        const p = acceptNulls(property);
+        if (required.has(name) || typeof p.type !== 'string') return [name, p];
+        const choices = p.enum as unknown[] | undefined;
+        return [
+          name,
+          { ...p, type: [p.type, 'null'], ...(choices ? { enum: [...choices, null] } : {}) },
+        ];
+      }),
+    ),
+  };
+}
+
+export function toOpenAiTools(tools: Anthropic.Tool[], nullable = false): OpenAiTool[] {
   return tools.map((t) => ({
     type: 'function',
     function: {
       name: t.name,
       ...(t.description ? { description: t.description } : {}),
-      parameters: t.input_schema as Record<string, unknown>,
+      parameters: nullable
+        ? acceptNulls(t.input_schema as JsonSchema)
+        : (t.input_schema as JsonSchema),
     },
   }));
 }
@@ -191,7 +222,7 @@ export function chatBody(req: ChatTransportRequest, reasoningEffort: string | un
     // The versioned prompt first and the volatile context after it, so OpenAI's automatic prefix
     // cache can reuse the stable part (the same split as the Anthropic cache breakpoint).
     messages: toOpenAiMessages([req.system, req.context], req.messages),
-    tools: toOpenAiTools(req.tools),
+    tools: toOpenAiTools(req.tools, !req.model.startsWith('gemini-')),
   };
 }
 
@@ -227,7 +258,8 @@ export function usage(u: OpenAiUsage | undefined): TokenUsage {
 
 function parseArguments(raw: string): unknown {
   try {
-    return JSON.parse(raw || '{}');
+    // A null argument means "not given".
+    return JSON.parse(raw || '{}', (_key, value: unknown) => (value === null ? undefined : value));
   } catch {
     return {};
   }

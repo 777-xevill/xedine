@@ -3326,7 +3326,7 @@
     "usageTitle": "This month",
     "aiRequests": "AI requests",
     "messages": "WhatsApp messages queued",
-    "paymentNote": "Prices are provisional. Payment is by invoice (bank or bKash) until online payment is set up."
+    "paymentNote": "Prices are provisional. Payment is by invoice (bank or bKash) until online payment is set up. Send payment to bKash 01888751661 (personal) and send the transaction ID on WhatsApp to 01888751661."
   },
   "admin": {
     "title": "Admin",

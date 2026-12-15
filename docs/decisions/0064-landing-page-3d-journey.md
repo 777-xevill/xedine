@@ -303,6 +303,8 @@ The founder's changes to the pricing section, Starter's card left as it was:
 - **"14 days free, then pay with bKash · Nagad"** sits under the cards. This is the promise on the page only:
   there is no bKash or Nagad checkout yet (both need a merchant account), so a platform admin still sets the
   subscription by hand after the payment (ADR 0023).
+- **2026-12-15: the trial is 30 days again** (the founder). `20261204000001_trial_30_days.sql` gives every
+  restaurant on a trial 30 days; this replaces the two points above where they say 14.
 - **On a phone the plans swipe sideways** (scroll snap, ~84% wide so the next card peeks), opening on Pro, with
   dots under them. From the tablet width up, the grid is unchanged.
 - **Pro's thunder:** every 6 s a bolt draws itself in the card's top corner, the glass flashes yellow, the glow

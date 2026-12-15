@@ -37,9 +37,9 @@ describe('home page plans', () => {
   });
 
   it('promise the free trial the billing code gives', () => {
-    // The latest definition of the trial: new restaurants get TRIAL_DAYS, older ones keep the 30 they had.
+    // The latest definition of the trial: every restaurant on a trial gets TRIAL_DAYS.
     const latest = sql.slice(sql.lastIndexOf('function private.org_plan('));
-    expect(latest).toContain(`else interval '${TRIAL_DAYS} days' end as trial`);
+    expect(latest).toContain(`select interval '${TRIAL_DAYS} days' as trial`);
     expect(latest).toContain(
       `(select created_at from o) + (select trial from len) >= p_now then 'trialing'`,
     );

@@ -4,9 +4,12 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { APP_COOKIE, isAppCookie } from '@/lib/android-app';
 import { StatusBadge } from '@/components/ui/badge';
 import { Card, CardTitle, Hint, PageTitle, Stat } from '@/components/ui/form';
+import { PLANS } from '@/components/landing-3d/pricing';
+import { SubscribeButtons } from '@/components/subscribe-buttons';
 import { createClient } from '@/lib/db/supabase-server';
 import { formatMoney, formatBps, formatNumber, type Locale } from '@/lib/i18n/format';
 import { now } from '@/lib/time/clock';
+import { orgSeal } from '@/modules/billing/paddle';
 import { getOrgContext } from '@/modules/tenancy/context';
 
 const TONE = {
@@ -38,6 +41,32 @@ export default async function BillingPage({ params }: { params: Promise<{ org: s
   const status = b.status as keyof typeof TONE;
   const bdt = (v: unknown) => formatMoney(Number(v ?? 0), loc, 'BDT', { poisha: 'never' });
 
+  // Card checkout (ADR 0068): shown only when Paddle is set up, never inside the Play Store app (ADR 0065),
+  // and only while the restaurant has no paid plan running (changing a paid plan goes through Paddle's portal).
+  const token = process.env.PADDLE_CLIENT_TOKEN;
+  const secret = process.env.PADDLE_WEBHOOK_SECRET;
+  const priceOf = { starter: process.env.PADDLE_PRICE_STARTER, pro: process.env.PADDLE_PRICE_PRO };
+  const portal = process.env.PADDLE_PORTAL_URL;
+  const checkoutReady = Boolean(token && secret && priceOf.starter && priceOf.pro) && !inApp;
+  const options = checkoutReady
+    ? PLANS.flatMap((p) => {
+        const priceId = priceOf[p.code];
+        if (!priceId) return [];
+        return [
+          {
+            plan: p.code,
+            priceId,
+            featured: p.featured,
+            label: t('subscribe.choose', {
+              plan: t(`subscribe.names.${p.code}`),
+              price: formatMoney(p.minor, loc, p.currency, { poisha: 'never' }),
+            }),
+          },
+        ];
+      })
+    : [];
+  const seal = checkoutReady && secret ? await orgSeal(ctx.org.id, secret) : '';
+
   return (
     <>
       <PageTitle title={t('title')} subtitle={t('subtitle')} />
@@ -57,6 +86,29 @@ export default async function BillingPage({ params }: { params: Promise<{ org: s
           </p>
         ) : null}
       </Card>
+      {options.length > 0 && token && status !== 'active' ? (
+        <Card className="mb-6 p-5">
+          <CardTitle>{t('subscribe.title')}</CardTitle>
+          <Hint className="mb-3">{t('subscribe.body')}</Hint>
+          <SubscribeButtons
+            token={token}
+            sandbox={process.env.PADDLE_ENV === 'sandbox'}
+            orgId={ctx.org.id}
+            seal={seal}
+            options={options}
+            waiting={t('subscribe.waiting')}
+            failed={t('subscribe.failed')}
+          />
+        </Card>
+      ) : null}
+      {checkoutReady && status === 'active' && portal ? (
+        <Card className="mb-6 p-5">
+          <Hint>{t('subscribe.manage')}</Hint>
+          <a className="mt-2 inline-block text-sm underline" href={portal}>
+            {t('subscribe.portal')}
+          </a>
+        </Card>
+      ) : null}
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={t('branches')} value={formatNumber(Number(b.branches), loc)} />
         <Stat label={t('pricePerBranch')} value={bdt(b.price_per_branch_poisha)} />

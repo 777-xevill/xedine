@@ -105,6 +105,81 @@ describe('plans and billing', () => {
     expect(audit).toHaveLength(2);
   });
 
+  it('Paddle sets the plan through the service role only, safely twice, and audits it (ADR 0068)', async () => {
+    // Committed, like the admin calls above: the later steps rely on what the earlier ones wrote.
+    const paddle = (plan: string, status: string, end: string | null, ref: string) =>
+      asService(
+        (s) =>
+          s.q<{ r: string }>('select public.paddle_set_subscription($1, $2, $3, $4, $5) as r', [
+            org.id,
+            plan,
+            status,
+            end,
+            ref,
+          ]),
+        { commit: true },
+      );
+    // Nobody signed in can call it, not even an owner or a platform admin.
+    for (const who of [org.owner, operator]) {
+      const denied = await asUser(who, (s) =>
+        s.attempt('select public.paddle_set_subscription($1, $2, $3, $4, $5)', [
+          org.id,
+          'growth',
+          'active',
+          '2027-01-16',
+          'x',
+        ]),
+      );
+      expect(denied.ok ? 'ok' : denied.code).toBe('42501');
+    }
+    const before = await admin<Row>(
+      `select count(*) as c from public.subscriptions where org_id = $1`,
+      [org.id],
+    );
+    expect((await paddle('growth', 'active', '2027-01-16', 'evt_1'))[0]!.r).toBe('set');
+    // The same news again (Paddle retries): nothing new is written.
+    expect((await paddle('growth', 'active', '2027-01-16', 'evt_1'))[0]!.r).toBe('same');
+    const after = await admin<Row>(
+      `select count(*) as c from public.subscriptions where org_id = $1`,
+      [org.id],
+    );
+    expect(n(after[0]!.c)).toBe(n(before[0]!.c) + 1);
+    const [b] = await billing(inDays(40));
+    expect([b!.plan_code, b!.status]).toEqual(['growth', 'active']);
+    // A missed payment and a cancellation turn it off again; the AI allowance follows the plan.
+    expect((await paddle('growth', 'past_due', '2027-01-16', 'evt_2'))[0]!.r).toBe('set');
+    expect((await billing(inDays(40)))[0]!.status).toBe('past_due');
+    expect((await paddle('starter', 'canceled', '2026-12-16', 'evt_3'))[0]!.r).toBe('set');
+    expect((await allowed('org_ai_allowed', inDays(40)))[0]!.ok).toBe(false);
+    // An unknown restaurant is told so, a plan we do not sell is refused, and every change is audited.
+    const ghost = await asService((s) =>
+      s.q<{ r: string }>('select public.paddle_set_subscription($1, $2, $3, $4, $5) as r', [
+        '00000000-0000-4000-8000-000000000000',
+        'growth',
+        'active',
+        null,
+        'evt_x',
+      ]),
+    );
+    expect(ghost[0]!.r).toBe('unknown_org');
+    const bad = await asService((s) =>
+      s.attempt('select public.paddle_set_subscription($1, $2, $3, $4, $5)', [
+        org.id,
+        'platinum',
+        'active',
+        null,
+        'evt_y',
+      ]),
+    );
+    expect(bad.ok ? 'ok' : bad.code).toBe('22023');
+    const audit = await admin<Row>(
+      `select action, after ->> 'paddle' as ref from public.audit_log
+        where org_id = $1 and action = 'subscription.paddle' order by created_at`,
+      [org.id],
+    );
+    expect(audit.map((a) => a.ref)).toEqual(['evt_1', 'evt_2', 'evt_3']);
+  });
+
   it('billing is for owner and accountant; the admin list is for operators; admins are unreadable', async () => {
     expect(
       (

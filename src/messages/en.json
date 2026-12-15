@@ -3297,7 +3297,7 @@
     "plan": "Plan",
     "plans": {
       "starter": "Starter",
-      "growth": "Growth",
+      "growth": "Pro",
       "chain": "Chain"
     },
     "status": {
@@ -3321,12 +3321,25 @@
     "planBody": {
       "starter": "POS, kitchen screen, orders, cash, the health monitor and the zero-input leak checks.",
       "growth": "Everything: recipes and menu profit, AI assistant and WhatsApp, purchasing, stock and waste, forecasts, customers and reviews.",
-      "chain": "Growth for 6 or more branches, with branch comparisons and benchmarks."
+      "chain": "Pro for 6 or more branches, with branch comparisons and benchmarks."
     },
     "usageTitle": "This month",
     "aiRequests": "AI requests",
     "messages": "WhatsApp messages queued",
-    "paymentNote": "Prices are provisional. Payment is by invoice (bank or bKash) until online payment is set up. Send payment to bKash 01888751661 (personal) and send the transaction ID on WhatsApp to 01888751661."
+    "paymentNote": "Prices are provisional. Payment is by invoice (bank or bKash) until online payment is set up. Send payment to bKash 01888751661 (personal) and send the transaction ID on WhatsApp to 01888751661.",
+    "subscribe": {
+      "title": "Pay by card",
+      "body": "Pick a plan and pay by card. Your plan switches on by itself in a few seconds. Cancel any time.",
+      "choose": "Choose {plan} — {price} a month",
+      "names": {
+        "starter": "Starter",
+        "pro": "Pro"
+      },
+      "waiting": "Payment received. Switching your plan on…",
+      "failed": "The card form could not open. Check your connection and reload the page.",
+      "manage": "Your plan is paid by card. To change the card, see receipts or cancel, open your billing portal.",
+      "portal": "Open billing portal"
+    }
   },
   "admin": {
     "title": "Admin",
@@ -3336,7 +3349,7 @@
     "plan": "Plan",
     "plans": {
       "starter": "Starter",
-      "growth": "Growth",
+      "growth": "Pro",
       "chain": "Chain"
     },
     "status": "Status",
@@ -5278,7 +5291,32 @@
   "legal": {
     "privacyLink": "Privacy policy",
     "termsLink": "Terms",
+    "refundLink": "Refunds",
     "updated": "Last updated: 12 November 2026",
+    "refund": {
+      "title": "Refund policy",
+      "intro": "Plain words about getting your money back. Xedine plans are paid by card through Paddle, our payment partner.",
+      "trial": {
+        "title": "Try it free first",
+        "body": "Every restaurant gets 30 free days before paying anything, so you can see Xedine on your own records first."
+      },
+      "first": {
+        "title": "Your first payment",
+        "body": "If Xedine is not right for you, ask within 14 days of your first card payment and we refund it in full. No questions asked."
+      },
+      "later": {
+        "title": "Later payments",
+        "body": "A renewal is not refunded once the month has been used. If something we built did not work and you told us, write to us and we will put it right or refund that month."
+      },
+      "cancel": {
+        "title": "Cancelling",
+        "body": "Cancel any time from your billing portal. Your plan stays on until the end of the month you paid for, and you are not charged again."
+      },
+      "how": {
+        "title": "How to ask",
+        "body": "Write to {email} with your restaurant's name, or message us on WhatsApp. Refunds go back to the card you paid with, usually within 5 to 10 working days."
+      }
+    },
     "privacy": {
       "title": "Privacy policy",
       "intro": "Xedine is a restaurant app made in Bangladesh. This page says, in plain words, what we keep about you and why.",

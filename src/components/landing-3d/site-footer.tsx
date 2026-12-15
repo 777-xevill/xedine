@@ -112,6 +112,7 @@ export async function SiteFooter() {
             <FootLink href="/sign-up">{tc('signUp')}</FootLink>
             <FootLink href="/privacy">{tlegal('privacyLink')}</FootLink>
             <FootLink href="/terms">{tlegal('termsLink')}</FootLink>
+            <FootLink href="/refund">{tlegal('refundLink')}</FootLink>
           </Column>
           <Column title={t('whatTitle')}>
             {FEATURE_ROWS.map((id) => (

@@ -27,6 +27,9 @@ export const TERMS_SECTIONS = [
   'contact',
 ] as const;
 
+/** The refund policy, which the card checkout (Paddle) needs on the public site (ADR 0068). */
+export const REFUND_SECTIONS = ['trial', 'first', 'later', 'cancel', 'how'] as const;
+
 /** How to have your data deleted (Meta asks for this page before Facebook sign-in goes live). */
 export const DATA_DELETION_SECTIONS = ['how', 'facebook', 'what', 'when'] as const;
 
@@ -36,7 +39,7 @@ export async function LegalPage({
   sections,
   action,
 }: {
-  doc: 'privacy' | 'terms' | 'dataDeletion';
+  doc: 'privacy' | 'terms' | 'refund' | 'dataDeletion';
   sections: readonly string[];
   /** Shown right under the introduction (the data-deletion page's request button). */
   action?: React.ReactNode;

@@ -23,10 +23,12 @@ const nextConfig: NextConfig = {
           },
           // The microphone is used for voice entry (purchases, waste); the camera scans a customer's
           // member-card QR at the till (ADR 0042); the branch page asks for the location to set the weather spot
-          // (ADR 0051); nothing else needs device access.
+          // (ADR 0051); the card checkout (Paddle, ADR 0068) may offer Apple Pay and Google Pay inside its own
+          // window; nothing else needs device access.
           {
             key: 'Permissions-Policy',
-            value: 'camera=(self), microphone=(self), geolocation=(self), payment=(), usb=()',
+            value:
+              'camera=(self), microphone=(self), geolocation=(self), payment=(self "https://buy.paddle.com" "https://sandbox-buy.paddle.com"), usb=()',
           },
           // A narrow CSP that cannot break Next's inline scripts: no framing, no plugins, no base hijack,
           // forms post only to this site. A full script-src policy needs nonces (Run by hand, SECURITY.md).

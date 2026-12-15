@@ -31,6 +31,8 @@ const PUBLIC_PREFIXES = [
   '/privacy',
   '/data-deletion',
   '/terms',
+  // The refund policy: Paddle, the card checkout, asks every seller for a public one (ADR 0068).
+  '/refund',
   // The hidden look test of the landing page's 3D character (ADR 0064), before it replaces the landing page.
   '/landing-preview',
 ];

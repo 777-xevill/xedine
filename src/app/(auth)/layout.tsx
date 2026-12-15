@@ -26,6 +26,9 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <Link href="/terms" className="hover:underline">
           {tl('termsLink')}
         </Link>
+        <Link href="/refund" className="hover:underline">
+          {tl('refundLink')}
+        </Link>
         <Link href="/data-deletion" className="hover:underline">
           {tl('dataDeletionLink')}
         </Link>

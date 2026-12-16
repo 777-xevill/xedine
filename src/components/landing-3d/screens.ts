@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import type { Show } from './story';
-import { landingAsset } from './asset-version';
 
 /**
  * The screens inside the 3D café, drawn live on canvases in the real app's look (ADR 0063: grey, silver,
@@ -90,13 +89,8 @@ function brand(): Colors {
   };
 }
 
-/** Pictures the screens draw: the chef logo, and the logos of the networks Xedine posts to. */
+/** The picture the screens draw: the chef logo. */
 const LOGO = '/brand/logo-chef-192.png';
-const NETWORKS = [
-  landingAsset('logos/facebook.svg'),
-  landingAsset('logos/instagram.svg'),
-  landingAsset('logos/tiktok.svg'),
-] as const;
 const pictures = new Map<string, HTMLImageElement>();
 /** Bumped when a picture arrives, so every screen paints again with it. */
 let picturesLoaded = 0;
@@ -838,19 +832,22 @@ const poster: Painter = (ui, t, x) => {
     ui.para(x.w.posterHead ?? '', 40, 86, w - 80, 58, { weight: 800, color: ui.c.grey });
     ui.text(x.poster.price, w / 2, h * 0.66, 66, { weight: 800, align: 'center' });
     ui.text(x.brand, w / 2, h * 0.745, 34, { weight: 800, align: 'center', alpha: 0.85 });
-    // Posted by itself to the three networks: their logos, so nobody has to guess where.
-    const posted = step(t, 0.78, 0.06);
-    if (posted > 0) {
-      const top = h - 186;
-      ui.box(24, top, w - 48, 166, 30, ui.c.silver, 0.97 * posted);
-      ui.text(x.w.posted ?? '', 52, top + 40, 34, { weight: 800, color: ui.c.grey, alpha: posted });
+    // The poster and the video are ready for the owner.
+    const done = step(t, 0.78, 0.06);
+    if (done > 0) {
+      const top = h - 104;
+      ui.box(24, top, w - 48, 80, 30, ui.c.silver, 0.97 * done);
+      ui.text(x.w.posterReady ?? '', 52, top + 40, 34, {
+        weight: 800,
+        color: ui.c.grey,
+        alpha: done,
+      });
       ui.text(`▶ ${x.w.video ?? ''}`, w - 52, top + 40, 26, {
         weight: 700,
         color: ui.c.grey,
         align: 'right',
-        alpha: posted,
+        alpha: done,
       });
-      NETWORKS.forEach((src, i) => ui.image(src, 52 + i * 92, top + 78, 72, 72, posted));
     }
   }
 };

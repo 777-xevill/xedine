@@ -5593,8 +5593,8 @@
         "social": {
           "time": "15:00",
           "place": "The counter",
-          "title": "It posts by itself",
-          "body": "Xedine takes the best seller’s real photo, cuts it out, designs a poster and a 10-second video, and posts them to Facebook, Instagram and TikTok on its own. The owner can skip any post."
+          "title": "Posters and videos, made for you",
+          "body": "Xedine takes the best seller’s real photo, cuts it out, and designs a poster and a 10-second video. The owner looks, changes the words and downloads them."
         },
         "offer": {
           "time": "16:00",
@@ -5810,10 +5810,6 @@
           "name": "Reviews and complaints",
           "line": "Happy guests to Google, unhappy ones to you, every case closed properly."
         },
-        "social": {
-          "name": "Social autopilot",
-          "line": "Posts to Facebook and Instagram by itself, from your real dish photos."
-        },
         "posters": {
           "name": "Posters",
           "line": "Endless designs from your dish photos, with the words written for you."
@@ -5821,10 +5817,6 @@
         "videos": {
           "name": "Short videos",
           "line": "10-second videos with music and a voice, and special-day greetings."
-        },
-        "tiktok": {
-          "name": "TikTok",
-          "line": "Videos to TikTok, as a draft or posted directly."
         },
         "staffRecords": {
           "name": "Staff records",
@@ -6001,7 +5993,7 @@
         "poster": "Best seller this week",
         "posterHead": "Rainy day? Hot latte",
         "posterCut": "Cut out from the real photo",
-        "posted": "Posted ✓",
+        "posterReady": "Ready ✓",
         "video": "Video · 10 s",
         "suggests": "Xedine suggests",
         "quietHours": "4–6 pm is quiet: {pct}% fewer bills than lunch",

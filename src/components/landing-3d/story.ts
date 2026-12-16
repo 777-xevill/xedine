@@ -580,7 +580,7 @@ export const BEATS: Beat[] = [
     hour: 15,
     night: 0,
     pace: 0.6,
-    features: ['social', 'posters', 'videos', 'tiktok'],
+    features: ['posters', 'videos'],
     cam: [
       shot(0, [3.45, -1.85, 1.15], [-1, -0.3], 2.4, 1.55, 46),
       shot(1, POSTER, [-1, 0], 1.08, 1.6, 40, [0.5, 0.72]),

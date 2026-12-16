@@ -47,6 +47,15 @@ describe('every feature, A to Z, in the 3D day (ADR 0064)', () => {
     }
   });
 
+  it('does not promise automatic posting on the public page (the founder, 2026-12-16)', () => {
+    for (const lang of ['en', 'bn'] as const) {
+      const { pricing, features, beats, screens } = day[lang];
+      expect(JSON.stringify({ pricing, features, beats, screens })).not.toMatch(
+        /autopilot|posts? (it|them) |tiktok|instagram|অটোপাইলট|টিকটক|ইনস্টাগ্রাম/i,
+      );
+    }
+  });
+
   it('keeps the moments in the order of the day', () => {
     const hours = BEATS.map((b) => b.hour);
     expect(hours).toEqual([...hours].sort((a, b) => a - b));

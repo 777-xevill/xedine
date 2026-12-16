@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Xedine",
   "short_name": "Xedine",
-  "description": "See where your restaurant's money is leaking. Till, kitchen, stock, menu profit and social media in one app, in Bangla or English.",
+  "description": "See where your restaurant's money is leaking. Till, kitchen, stock, menu profit and posters in one app, in Bangla or English.",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",

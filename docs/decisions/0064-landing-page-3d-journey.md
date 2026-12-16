@@ -327,3 +327,11 @@ The founder's changes to the pricing section, Starter's card left as it was:
 
 Paddle refused xedine.org for "advertising services" among others (ADR 0068). The founder took the service "Ads
 run for you" off the Partner plan; the other seven services, the price and every app feature stay.
+
+## Amendment, 2026-12-16: automatic posting is not on the public page
+
+The founder: auto-posting is the owner's own choice inside the app, not a promise on the website. The home page no
+longer lists "Social autopilot" and "TikTok"; the 15:00 moment shows the poster and the video ready for the owner.
+Nothing in the app changed: it stays off until the owner switches it on (`social_settings.autopilot` defaults to
+false). The terms of use keep describing it, and payment providers are told about it (ADR 0068), so this is a
+choice of what to advertise, never a way to hide the feature from them.

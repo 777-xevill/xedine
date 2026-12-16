@@ -169,7 +169,7 @@ export function useScreenText(ctx: StoryContext): ScreenText {
       'poster',
       'posterHead',
       'posterCut',
-      'posted',
+      'posterReady',
       'video',
       'suggests',
       'approve',

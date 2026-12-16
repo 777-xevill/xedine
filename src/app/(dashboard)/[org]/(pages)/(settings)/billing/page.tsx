@@ -5,6 +5,7 @@ import { APP_COOKIE, isAppCookie } from '@/lib/android-app';
 import { StatusBadge } from '@/components/ui/badge';
 import { Card, CardTitle, Hint, PageTitle, Stat } from '@/components/ui/form';
 import { PLANS } from '@/components/landing-3d/pricing';
+import { PolarButtons } from '@/components/polar-buttons';
 import { SubscribeButtons } from '@/components/subscribe-buttons';
 import { createClient } from '@/lib/db/supabase-server';
 import { formatMoney, formatBps, formatNumber, type Locale } from '@/lib/i18n/format';
@@ -24,8 +25,15 @@ const TONE = {
  * Billing (ROADMAP Phase 10, ADR 0008 provisional prices): the plan, what it includes, what next month
  * costs and this month's usage. Payment is by invoice until a provider is chosen (ADR 0023 §6).
  */
-export default async function BillingPage({ params }: { params: Promise<{ org: string }> }) {
+export default async function BillingPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ org: string }>;
+  searchParams: Promise<{ paid?: string }>;
+}) {
   const { org } = await params;
+  const { paid } = await searchParams;
   const ctx = await getOrgContext(org);
   if (!ctx.roles.includes('owner') && !ctx.roles.includes('accountant')) notFound();
   const [t, locale, jar] = await Promise.all([getTranslations('billing'), getLocale(), cookies()]);
@@ -41,13 +49,36 @@ export default async function BillingPage({ params }: { params: Promise<{ org: s
   const status = b.status as keyof typeof TONE;
   const bdt = (v: unknown) => formatMoney(Number(v ?? 0), loc, 'BDT', { poisha: 'never' });
 
+  // Card checkout through Polar (ADR 0071): used whenever it is set up, and then Paddle's is not shown.
+  const polarReady =
+    Boolean(
+      process.env.POLAR_ACCESS_TOKEN &&
+      process.env.POLAR_WEBHOOK_SECRET &&
+      process.env.POLAR_SEAL_SECRET &&
+      process.env.POLAR_PRODUCT_STARTER &&
+      process.env.POLAR_PRODUCT_PRO,
+    ) && !inApp;
+  const polarOptions =
+    status === 'active'
+      ? []
+      : PLANS.map((p) => ({
+          plan: p.code,
+          featured: p.featured,
+          label: t('subscribe.choose', {
+            plan: t(`subscribe.names.${p.code}`),
+            price: formatMoney(p.minor, loc, p.currency, { poisha: 'never' }),
+          }),
+        }));
+  const hasPayment = status === 'active' || status === 'past_due';
+
   // Card checkout (ADR 0068): shown only when Paddle is set up, never inside the Play Store app (ADR 0065),
   // and only while the restaurant has no paid plan running (changing a paid plan goes through Paddle's portal).
   const token = process.env.PADDLE_CLIENT_TOKEN;
   const secret = process.env.PADDLE_WEBHOOK_SECRET;
   const priceOf = { starter: process.env.PADDLE_PRICE_STARTER, pro: process.env.PADDLE_PRICE_PRO };
   const portal = process.env.PADDLE_PORTAL_URL;
-  const checkoutReady = Boolean(token && secret && priceOf.starter && priceOf.pro) && !inApp;
+  const checkoutReady =
+    Boolean(token && secret && priceOf.starter && priceOf.pro) && !inApp && !polarReady;
   const options = checkoutReady
     ? PLANS.flatMap((p) => {
         const priceId = priceOf[p.code];
@@ -86,6 +117,22 @@ export default async function BillingPage({ params }: { params: Promise<{ org: s
           </p>
         ) : null}
       </Card>
+      {polarReady ? (
+        <Card className="mb-6 p-5">
+          {status === 'active' ? null : <CardTitle>{t('subscribe.title')}</CardTitle>}
+          <Hint className="mb-3">
+            {t(status === 'active' ? 'subscribe.manage' : 'subscribe.body')}
+          </Hint>
+          <PolarButtons
+            orgSlug={ctx.org.slug}
+            options={polarOptions}
+            portal={hasPayment ? t('subscribe.portal') : undefined}
+            justPaid={paid === '1' && status !== 'active'}
+            waiting={t('subscribe.waiting')}
+            failed={t('subscribe.failed')}
+          />
+        </Card>
+      ) : null}
       {options.length > 0 && token && status !== 'active' ? (
         <Card className="mb-6 p-5">
           <CardTitle>{t('subscribe.title')}</CardTitle>

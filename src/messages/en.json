@@ -3337,7 +3337,7 @@
         "pro": "Pro"
       },
       "waiting": "Payment received. Switching your plan on…",
-      "failed": "The card form could not open. Check your connection and reload the page.",
+      "failed": "The payment page could not open. Check your connection and try again.",
       "manage": "Your plan is paid by card. To change the card, see receipts or cancel, open your billing portal.",
       "portal": "Open billing portal"
     }
@@ -5306,7 +5306,7 @@
     "updated": "Last updated: 12 November 2026",
     "refund": {
       "title": "Refund policy",
-      "intro": "Plain words about getting your money back. Xedine plans are paid by card through Paddle, our payment partner.",
+      "intro": "Plain words about getting your money back. Xedine plans are paid by card through Polar, our payment partner.",
       "trial": {
         "title": "Try it free first",
         "body": "Every restaurant gets 30 free days before paying anything, so you can see Xedine on your own records first."

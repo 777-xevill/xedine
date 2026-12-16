@@ -180,6 +180,24 @@ describe('plans and billing', () => {
     expect(audit.map((a) => a.ref)).toEqual(['evt_1', 'evt_2', 'evt_3']);
   });
 
+  it('Polar sets the plan through the service role only, safely twice, and audits it (ADR 0071)', async () => {
+    const sql = 'select public.polar_set_subscription($1, $2, $3, $4, $5) as r';
+    const args = [org.id, 'growth', 'active', '2027-02-16', 'msg_1'];
+    for (const who of [org.owner, operator]) {
+      const denied = await asUser(who, (s) => s.attempt(sql, args));
+      expect(denied.ok ? 'ok' : denied.code).toBe('42501');
+    }
+    const polar = () => asService((s) => s.q<{ r: string }>(sql, args), { commit: true });
+    expect((await polar())[0]!.r).toBe('set');
+    expect((await polar())[0]!.r).toBe('same');
+    const audit = await admin<Row>(
+      `select after ->> 'polar' as ref from public.audit_log
+        where org_id = $1 and action = 'subscription.polar'`,
+      [org.id],
+    );
+    expect(audit.map((a) => a.ref)).toEqual(['msg_1']);
+  });
+
   it('billing is for owner and accountant; the admin list is for operators; admins are unreadable', async () => {
     expect(
       (

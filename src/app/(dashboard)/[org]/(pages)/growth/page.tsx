@@ -43,6 +43,7 @@ import { autopilotOrder, bestSellers, type DishCandidate } from '@/modules/socia
 import type { SocialTone } from '@/modules/social/look';
 import { PillNav } from '@/components/ui/pill-nav';
 import { branchPricesByItem, posterPrice } from '@/modules/social/prices';
+import { STUDIO_PICTURES } from '@/modules/social/image-ai';
 import bn from '@/messages/bn.json';
 import en from '@/messages/en.json';
 import { getOrgContext } from '@/modules/tenancy/context';
@@ -337,7 +338,7 @@ export default async function GrowthPage({
     const a = artFor.get(d.id as string);
     const current = a && a.source_path === socialPhoto(d) ? a : null;
     const cut = current
-      ? current.studio_usable && current.studio_path
+      ? STUDIO_PICTURES && current.studio_usable && current.studio_path
         ? current.studio_path
         : current.cutout_usable && current.cutout_path
           ? current.cutout_path

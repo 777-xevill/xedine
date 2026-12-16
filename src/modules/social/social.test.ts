@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { posterPrice } from './prices';
 import { cutoutUsable, maskStats } from './cutout';
 import { captionFor } from './jobs/autopilot';
@@ -41,7 +41,7 @@ import {
   posterWords,
   type SocialWords,
 } from './words';
-import { describeColour, dishPrompt } from './image-ai';
+import { describeColour, dishPrompt, imageAiConfigured, improveDishPhoto } from './image-ai';
 import {
   makeTikTokState,
   pickPrivacy,
@@ -408,6 +408,18 @@ describe('poster and reel templates', () => {
     expect(describeColour('#C8102E')).toContain('red');
     expect(describeColour('#FFC72C')).toContain('yellow');
     expect(describeColour('#FFFFFF')).toBe('white');
+  });
+
+  it('draws no AI picture, even with the Cloudflare keys set (ADR 0070)', async () => {
+    vi.stubEnv('CLOUDFLARE_ACCOUNT_ID', 'account');
+    vi.stubEnv('CLOUDFLARE_AI_TOKEN', 'token');
+    const fetchImpl = vi.fn();
+    expect(imageAiConfigured()).toBe(false);
+    expect(
+      await improveDishPhoto({ reference: new Uint8Array(1), dish: 'Kacchi', seed: 1, fetchImpl }),
+    ).toBeNull();
+    expect(fetchImpl).not.toHaveBeenCalled();
+    vi.unstubAllEnvs();
   });
 
   it('asks the image model for the whole plate on a plain background, never for words', () => {

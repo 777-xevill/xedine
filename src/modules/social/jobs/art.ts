@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import type { createServiceRoleClient } from '@/lib/db/service-role';
 import type { Locale } from '@/lib/i18n/format';
 import { cutOut } from '../cutout';
-import { imageAiConfigured, improveDishPhoto } from '../image-ai';
+import { imageAiConfigured, improveDishPhoto, STUDIO_PICTURES } from '../image-ai';
 import { branchPricesByItem, posterPrice } from '../prices';
 
 /**
@@ -203,7 +203,7 @@ export async function ensureStudio(
 
 /** The best transparent picture of the dish: the studio plate, else the photo's cut-out, else none. */
 export async function bestCut(sb: Supabase, row: ArtRow): Promise<Uint8Array | null> {
-  if (row.studio_usable && row.studio_path) {
+  if (STUDIO_PICTURES && row.studio_usable && row.studio_path) {
     const studio = await downloadMedia(sb, row.studio_path);
     if (studio) return studio;
   }

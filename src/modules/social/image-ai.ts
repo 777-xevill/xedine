@@ -11,8 +11,16 @@ import 'server-only';
  */
 const MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
 
+/**
+ * The AI picture step is switched off for every restaurant (ADR 0070): no picture is drawn, and studio
+ * plates drawn earlier are not used. Posters and videos use the cut-out of the real photo.
+ */
+export const STUDIO_PICTURES: boolean = false;
+
 export function imageAiConfigured(): boolean {
-  return Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_AI_TOKEN);
+  return (
+    STUDIO_PICTURES && Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_AI_TOKEN)
+  );
 }
 
 /** A plain colour name the model understands better than a hex code. */
@@ -76,7 +84,7 @@ export async function improveDishPhoto(args: {
 }): Promise<Uint8Array | null> {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
   const token = process.env.CLOUDFLARE_AI_TOKEN;
-  if (!account || !token) return null;
+  if (!STUDIO_PICTURES || !account || !token) return null;
   const form = new FormData();
   form.append('prompt', dishPrompt(args.dish));
   form.append(

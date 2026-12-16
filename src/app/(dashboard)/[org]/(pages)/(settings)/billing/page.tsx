@@ -69,7 +69,15 @@ export default async function BillingPage({
             price: formatMoney(p.minor, loc, p.currency, { poisha: 'never' }),
           }),
         }));
-  const hasPayment = status === 'active' || status === 'past_due';
+  // The portal exists only for a restaurant that has paid through Polar (every such change is audited).
+  const { count: polarPayments } = polarReady
+    ? await supabase
+        .from('audit_log')
+        .select('id', { count: 'exact', head: true })
+        .eq('org_id', ctx.org.id)
+        .eq('action', 'subscription.polar')
+    : { count: 0 };
+  const hasPayment = (status === 'active' || status === 'past_due') && Boolean(polarPayments);
 
   // Card checkout (ADR 0068): shown only when Paddle is set up, never inside the Play Store app (ADR 0065),
   // and only while the restaurant has no paid plan running (changing a paid plan goes through Paddle's portal).
@@ -117,7 +125,7 @@ export default async function BillingPage({
           </p>
         ) : null}
       </Card>
-      {polarReady ? (
+      {polarReady && (polarOptions.length > 0 || hasPayment) ? (
         <Card className="mb-6 p-5">
           {status === 'active' ? null : <CardTitle>{t('subscribe.title')}</CardTitle>}
           <Hint className="mb-3">

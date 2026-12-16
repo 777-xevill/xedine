@@ -24,12 +24,17 @@ export async function createPolarCheckout(args: {
   email: string | undefined;
   successUrl: string;
 }): Promise<string> {
-  const json = await post('/v1/checkouts/', {
+  const body = {
     products: [args.productId],
     external_customer_id: args.orgId,
-    customer_email: args.email,
     metadata: { org_id: args.orgId, seal: args.seal },
     success_url: args.successUrl,
+  };
+  const json = await post('/v1/checkouts/', { ...body, customer_email: args.email }).catch((e) => {
+    // Polar refuses an address it cannot deliver to (422): the buyer then types one on its page.
+    if (args.email && e instanceof Error && e.message === 'polar_422')
+      return post('/v1/checkouts/', body);
+    throw e;
   });
   return z.object({ url: z.url() }).parse(json).url;
 }

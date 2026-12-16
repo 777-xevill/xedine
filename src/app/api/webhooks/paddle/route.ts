@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServiceRoleClient } from '@/lib/db/service-role';
 import { now } from '@/lib/time/clock';
+import { callerIp, ipInCidrs, paddleCidrs } from '@/modules/billing/paddle-ips';
 import {
   interpretEvent,
   orgSealIsValid,
@@ -19,6 +20,16 @@ import {
  */
 export async function POST(request: NextRequest) {
   const secret = process.env.PADDLE_WEBHOOK_SECRET ?? '';
+  // Only Paddle's own addresses (read from Paddle, cached). Sandbox sends from other addresses, so it is skipped
+  // there; and when the list cannot be read the signature below alone decides.
+  if (process.env.PADDLE_ENV !== 'sandbox') {
+    const cidrs = await paddleCidrs(now().getTime());
+    const ip = callerIp(request.headers);
+    if (cidrs && !(ip && ipInCidrs(ip, cidrs))) {
+      console.error('paddle: message from an address that is not Paddle’s');
+      return NextResponse.json({ error: 'forbidden' }, { status: 403 });
+    }
+  }
   const rawBody = await request.text();
   const genuine = await verifyPaddleSignature(
     rawBody,

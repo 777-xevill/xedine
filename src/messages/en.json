@@ -317,6 +317,9 @@
       "elsewhere": "Find us",
       "email": "Email us",
       "facebook": "Xedine on Facebook",
+      "instagram": "Xedine on Instagram",
+      "tiktok": "Xedine on TikTok",
+      "youtube": "Xedine on YouTube",
       "rights": "© {year} {name}. All rights reserved.",
       "promise": "Bangla and English · No card to start"
     }
@@ -6119,6 +6122,7 @@
         "note": "Prices in US dollars.",
         "payThen": "{days} days free, then pay with",
         "wallets": {
+          "card": "Debit / credit card",
           "bkash": "bKash",
           "nagad": "Nagad"
         },

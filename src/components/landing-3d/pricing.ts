@@ -15,8 +15,8 @@ import type { FeatureId } from './features';
  */
 export const TRIAL_DAYS = 30;
 
-/** After the free days, a plan is paid with these Bangladeshi mobile wallets (the founder, 2026-11-19). */
-export const PAY_WITH = ['bkash', 'nagad'] as const;
+/** After the free days, a plan is paid by debit or credit card (ADR 0071) or a Bangladeshi mobile wallet. */
+export const PAY_WITH = ['card', 'bkash', 'nagad'] as const;
 
 export type PlanRowId =
   | 'assistant'

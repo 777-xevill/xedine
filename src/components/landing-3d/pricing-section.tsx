@@ -22,10 +22,10 @@ import {
 } from '@/lib/i18n/format';
 import { LEGAL_CONTACT } from '@/lib/contact';
 import { cn } from '@/lib/utils';
+import { PayChips } from './pay-chips';
 import {
   limitOf,
   PARTNER,
-  PAY_WITH,
   PLAN_ROWS,
   PLANS,
   TRIAL_DAYS,
@@ -248,16 +248,9 @@ export const PricingSection = memo(function PricingSection() {
             <Mark yes={false} /> {t('legendNo')}
           </span>
           <span>{t('noCard')}</span>
-          <span className="flex items-center gap-1.5">
+          <span className="flex flex-wrap items-center justify-center gap-1.5">
             {t('payThen', { days })}
-            {PAY_WITH.map((w) => (
-              <span
-                key={w}
-                className="rounded-md border border-[color-mix(in_srgb,var(--brand-yellow)_45%,transparent)] px-1.5 py-px font-bold text-[var(--brand-yellow)]"
-              >
-                {t(`wallets.${w}`)}
-              </span>
-            ))}
+            <PayChips />
           </span>
           <span>{t('note')}</span>
         </p>

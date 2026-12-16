@@ -7,8 +7,11 @@ import { LEGAL_CONTACT } from '@/lib/contact';
 import { now } from '@/lib/time/clock';
 import { TRIAL_DAYS, type PlanRowId } from './pricing';
 
-/** Xedine's Facebook Page (made 2026-11-19). */
+/** Xedine's own public pages. */
 const FACEBOOK_PAGE = 'https://www.facebook.com/profile.php?id=61596738838757';
+const INSTAGRAM_PAGE = 'https://www.instagram.com/xedine.ai/';
+const TIKTOK_PAGE = 'https://www.tiktok.com/@xedine.ai';
+const YOUTUBE_PAGE = 'https://www.youtube.com/@xedineai';
 
 /** The big features the footer lists; the words are the pricing rows'. */
 const FEATURE_ROWS: readonly PlanRowId[] = [
@@ -120,12 +123,21 @@ export async function SiteFooter() {
             ))}
           </Column>
           <Column title={t('elsewhere')}>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Social href={mail} label={t('email')}>
                 <Mail className="size-4" />
               </Social>
               <Social href={FACEBOOK_PAGE} label={t('facebook')}>
                 <FacebookMark />
+              </Social>
+              <Social href={INSTAGRAM_PAGE} label={t('instagram')}>
+                <InstagramMark />
+              </Social>
+              <Social href={TIKTOK_PAGE} label={t('tiktok')}>
+                <TikTokMark />
+              </Social>
+              <Social href={YOUTUBE_PAGE} label={t('youtube')}>
+                <YouTubeMark />
               </Social>
             </div>
             <p className="mt-3 text-xs text-[color:var(--text-muted)]">{LEGAL_CONTACT}</p>
@@ -223,6 +235,39 @@ function FacebookMark() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="currentColor">
       <path d="M12 2a10 10 0 0 0-1.56 19.88v-7H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v7A10 10 0 0 0 12 2Z" />
+    </svg>
+  );
+}
+
+function InstagramMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function TikTokMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="currentColor">
+      <path d="M16.6 2h-3.2v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.2 6.2 0 1 0 5.3 6.1V8.7a7.8 7.8 0 0 0 4.5 1.4V6.9a4.6 4.6 0 0 1-4.6-4.9Z" />
+    </svg>
+  );
+}
+
+function YouTubeMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="currentColor">
+      <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1Z" />
     </svg>
   );
 }

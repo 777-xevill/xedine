@@ -15,7 +15,6 @@ import { LEGAL_CONTACT } from '@/lib/contact';
 import { cn } from '@/lib/utils';
 import {
   PARTNER,
-  PAY_WITH,
   PLAN_CHOICE_COOKIE,
   PLANS,
   TRIAL_DAYS,
@@ -23,6 +22,7 @@ import {
   yearlyMonthly,
   type PlanChoice,
 } from '@/components/landing-3d/pricing';
+import { PayChips } from '@/components/landing-3d/pay-chips';
 
 const signUpHref = (choice: PlanChoice, next?: string) => {
   const q = new URLSearchParams({ plan: choice.plan, billing: choice.billing });
@@ -187,14 +187,7 @@ function PayLine({ days }: { days: string }) {
   return (
     <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center text-xs text-[color:var(--text-muted)]">
       {t('payThen', { days })}
-      {PAY_WITH.map((w) => (
-        <span
-          key={w}
-          className="rounded-md border border-[color-mix(in_srgb,var(--brand-yellow)_45%,transparent)] px-1.5 py-px font-bold text-[var(--brand-yellow)]"
-        >
-          {t(`wallets.${w}`)}
-        </span>
-      ))}
+      <PayChips />
       <span className="w-full">{t('noCard')}</span>
     </p>
   );

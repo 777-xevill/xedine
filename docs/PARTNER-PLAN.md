@@ -5,12 +5,13 @@ restaurant every month, Xegency's way: discover → audit → suggest → visual
 home page card is `PartnerCard` in `src/components/landing-3d/pricing-section.tsx`; the counted deliverables are
 `PARTNER` in `src/components/landing-3d/pricing.ts`.
 
+**2026-12-16: running ads is no longer part of the plan** (the founder). Everything else stays.
+
 ## What the restaurant gets each month
 
 | Service | What exactly | Who pays the outside cost |
 | --- | --- | --- |
 | Cinematic films | 1 story film (~30 s) + 4 short reels of its dishes, made in Higgsfield | Xedine (Higgsfield, ~$55–60 a restaurant) |
-| Ads run for you | Facebook and Instagram ads planned, run and improved | **The restaurant** (the ad money, paid straight to Meta) |
 | A visit and a makeover plan | The founder studies the place; AI pictures of walls, light, entrance | Xedine (Higgsfield images or Cloudflare FLUX, free tier) |
 | Your own website and app | Made for its brand and menu with Claude Code: a website on Cloudflare and an app (a PWA, or a Play Store app the way Xedine's own is made, ADR 0065) | Xedine (free hosting); the domain and the Play developer fee are the restaurant's |
 | Your brand look | Logo touch-up, menu design, one style for every post | — (printing is the restaurant's) |
@@ -18,13 +19,13 @@ home page card is `PartnerCard` in `src/components/landing-3d/pricing-section.ts
 | Monthly growth review | What was done and what changed in sales, from Xedine's metrics, on a call | — |
 | Strongest AI | 50 a week (Pro: 20) — not built yet | Xedine |
 
-Not in the price, quoted first: the ad money, printing, building work, hardware. Visits in Dhaka; elsewhere by
+Not in the price, quoted first: printing, building work, hardware. Visits in Dhaka; elsewhere by
 video call. Nothing is unlimited.
 
 ## The real limit: the founder's time
 
-Per restaurant a month, roughly: a visit and its pictures (½ day), the film and reels (1 day), ads (2 hours a
-week), the custom build (1 day), the review (1 hour) — about 4 working days. A solo founder can serve about
+Per restaurant a month, roughly: a visit and its pictures (½ day), the film and reels (1 day), the custom
+build (1 day), the review (1 hour) — about 3 working days. A solo founder can serve about
 **4–5 Partner restaurants**; the card says "We take a few restaurants at a time". Higgsfield is the only paid
 tool; at ~$60 a restaurant it leaves ~$190 of each $250.
 
@@ -32,7 +33,7 @@ tool; at ~$60 a restaurant it leaves ~$190 of each $250.
 
 Best first; each is a thin slice on what Xedine already has.
 
-1. **Ads → sales** (no outside approval needed). The founder enters each campaign's dates, spend and the dishes it
+1. **Ads → sales** (only for a restaurant that runs its own ads). The restaurant enters each campaign's dates, spend and the dishes it
    promotes; Xedine shows the sales of those dishes before and during it, from the existing sales metrics (a new
    metric in docs/METRICS.md, deterministic, no AI numbers). This is the proof a $250 client renews for.
    Later, Meta's Marketing API (needs `ads_read` app review) can fill spend and reach by itself.

@@ -4,7 +4,7 @@ import type { FeatureId } from './features';
  * The plans on the home page's pricing (the founder, 2026-11-18): Starter at $19, Pro at $27 (the plan Xedine
  * sells most: all of Xedine, the strongest AI 20 times a week, the everyday AI without a limit, 5 posters and 2
  * videos a day) and Partner at $250, the most powerful: all of Pro plus the founder's team doing the work with
- * the restaurant (cinematic films, ads, a visit with a makeover plan, a website, a brand look, custom builds).
+ * the restaurant (cinematic films, a visit with a makeover plan, a website, a brand look, custom builds).
  * Starter and Pro list Xedine's big features, each with a tick or a cross. The app does not charge or enforce
  * these plans yet: the `plans` table still holds the taka plans of ADR 0008.
  */
@@ -124,12 +124,12 @@ export const limitOf = (plan: Plan, id: PlanRowId): Limit | undefined =>
   plan.limits.find((l) => l.id === id)?.limit;
 
 export type PartnerServiceId =
-  'films' | 'ads' | 'visit' | 'website' | 'brand' | 'build' | 'review' | 'deepAi';
+  'films' | 'visit' | 'website' | 'brand' | 'build' | 'review' | 'deepAi';
 
 /**
  * The most powerful plan: everything in Pro, plus the founder's team working with the restaurant every month.
  * Every deliverable is counted (the founder's brief: no unlimited promises). What the restaurant pays for itself
- * (the ad money, printing, building work, hardware) is quoted first and never hidden in the price.
+ * (printing, building work, hardware) is quoted first and never hidden in the price.
  */
 export const PARTNER = {
   code: 'partner',
@@ -147,7 +147,6 @@ export const PARTNER = {
   deepAiPerWeek: 50,
   services: [
     'films',
-    'ads',
     'visit',
     'website',
     'brand',

@@ -6157,7 +6157,7 @@
           "offers": "Offers on your customers’ phones",
           "memberCard": "Member card and points",
           "deliveryApps": "Delivery apps (foodpanda and others)",
-          "doneForYou": "Our team works with you: films, ads, website, app, visits"
+          "doneForYou": "Our team works with you: films, website, app, visits"
         },
         "plans": {
           "starter": {
@@ -6170,7 +6170,7 @@
           },
           "partner": {
             "name": "Partner",
-            "body": "We work with you every month to make yours the best restaurant around: all of Xedine, plus our team on films, ads, design and custom software."
+            "body": "We work with you every month to make yours the best restaurant around: all of Xedine, plus our team on films, design and custom software."
           }
         },
         "badge": "Recommended",
@@ -6180,10 +6180,9 @@
           "badge": "Most powerful",
           "cta": "Talk to us",
           "mailSubject": "Partner plan",
-          "excluded": "Not in the price: the ad money, printing, building work and hardware. We quote them first, and you decide. Visits in Dhaka; elsewhere by video call.",
+          "excluded": "Not in the price: printing, building work and hardware. We quote them first, and you decide. Visits in Dhaka; elsewhere by video call.",
           "services": {
             "films": "{films} cinematic film + {reels} reels a month",
-            "ads": "Ads run for you (the ad money is yours)",
             "visit": "A visit and AI makeover pictures",
             "website": "Free website and apps",
             "brand": "Your brand look: logo, menu, posts",

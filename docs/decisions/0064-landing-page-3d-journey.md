@@ -322,3 +322,8 @@ The founder's changes to the pricing section, Starter's card left as it was:
   features" with a fast-forward icon. Pressing it plays a 1.1 s fast-forward: a grey curtain with yellow speed
   lines and "Skipping to the plans" rushes up over the day, the page jumps to the pricing behind it, and the
   curtain flies on up. Reduced motion: a plain jump.
+
+## Amendment, 2026-12-16: Partner no longer runs ads
+
+Paddle refused xedine.org for "advertising services" among others (ADR 0068). The founder took the service "Ads
+run for you" off the Partner plan; the other seven services, the price and every app feature stay.

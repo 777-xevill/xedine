@@ -97,7 +97,6 @@ describe('home page plans', () => {
     expect(pro !== 'unlimited' && pro && PARTNER.deepAiPerWeek > pro.n).toBe(true);
     expect(PARTNER.services).toEqual([
       'films',
-      'ads',
       'visit',
       'website',
       'brand',
@@ -146,9 +145,9 @@ describe('home page plans', () => {
       }
       expect(Object.keys(p.partner.services).sort()).toEqual([...PARTNER.services].sort());
     }
-    // The ad money is the restaurant's, said on the card itself; the team builds a website and an app.
-    expect(en.landing3d.day.pricing.partner.excluded).toContain('ad money');
-    expect(en.landing3d.day.pricing.partner.services.ads).toContain('the ad money is yours');
+    // No advertising service is sold on any plan (the founder, 2026-12-16); the team builds a website and an app.
+    expect(JSON.stringify(en.landing3d.day.pricing)).not.toMatch(/\bads?\b|advert/i);
+    expect(JSON.stringify(bn.landing3d.day.pricing)).not.toContain('বিজ্ঞাপন');
     expect(en.landing3d.day.pricing.partner.services.website).toContain('app');
   });
 });

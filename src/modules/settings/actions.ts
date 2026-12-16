@@ -335,6 +335,25 @@ export async function toggleFeatureAction(formData: FormData): Promise<FormState
     .single();
   if (readError) return { error: mapDbError(readError) };
   const enabled = new Set(parseFeatures(current.enabled_features));
+  // Posters and videos off (ADR 0069) means nothing goes out: the autopilot stops and must be chosen again,
+  // and posts still waiting are skipped, because the page that lists them is now off.
+  if (feature === 'growth' && on === 'false') {
+    const { error: stopError } = await supabase
+      .from('social_settings')
+      .update({ autopilot: false })
+      .eq('org_id', orgId);
+    if (stopError) return { error: mapDbError(stopError) };
+    const { data: waiting, error: waitingError } = await supabase
+      .from('social_posts')
+      .select('id')
+      .eq('org_id', orgId)
+      .in('status', ['planned', 'ready']);
+    if (waitingError) return { error: mapDbError(waitingError) };
+    for (const post of waiting ?? []) {
+      const { error: skipError } = await supabase.rpc('skip_social_post', { p_post: post.id });
+      if (skipError) return { error: mapDbError(skipError) };
+    }
+  }
   if (on === 'true') enabled.add(feature);
   else enabled.delete(feature);
   const { data: updated, error } = await supabase

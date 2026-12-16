@@ -4,8 +4,8 @@
  * landing page can never show a feature Xedine doesn't have, nor leave one out. Names and one-line
  * descriptions are messages (`landing3d.features.<id>.name|line`).
  *
- * One exception, the founder's choice (2026-12-16): automatic posting to the restaurant's own pages is not on the
- * public page. It is off until an owner switches it on in Settings, and the terms of use still describe it.
+ * One exception, the founder's choice (2026-12-16, ADR 0069): posters, videos and automatic posting are not on the
+ * public page. They are off until an owner switches them on in Settings, and the terms of use still describe them.
  */
 
 export const FEATURE_GROUPS = ['daily', 'money', 'customers', 'team'] as const;
@@ -64,8 +64,6 @@ export const FEATURES = [
   { id: 'customers', group: 'customers', source: page('customers') },
   { id: 'privacy', group: 'customers', source: 'src/modules/customers/member-actions.ts' },
   { id: 'reviews', group: 'customers', source: page('complaints') },
-  { id: 'posters', group: 'customers', source: 'src/modules/social/poster-layouts.ts' },
-  { id: 'videos', group: 'customers', source: 'src/modules/social/video.ts' },
   // Your team and your set-up
   { id: 'staffRecords', group: 'team', source: page('staff/records') },
   { id: 'team', group: 'team', source: page('(settings)/team') },

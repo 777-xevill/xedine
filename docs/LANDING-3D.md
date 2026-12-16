@@ -36,7 +36,6 @@ the live site reads the visitor's country from Cloudflare's `cf-ipcountry`). Wor
 | 9 | 12:36 · the floor | The manager's phone: the PIN for a 30% discount, "recorded", today's sales, profit locked. | manager approvals, profit private, everything recorded, today |
 | 10 | 12:37 · the kitchen screen | Tickets by table, what to cook and minutes waiting; the late one yellow and marked Ready; the new order arrives. | kitchen screen, staff PINs |
 | 11 | 12:40 · storeroom | The scale shows 35 g of cheese (recipe 20 g); fries dropped by their carton, labelled; the stock bars fall, the loss and the waste lines, "no count needed". | dish ingredients, stock, every gram, waste, no counting |
-| 12 | 15:00 · the counter | The poster screen: the real photo, cut out, the poster, "posted" with the Facebook, Instagram and TikTok logos, a 10 s video. | social autopilot, posters, short videos, TikTok |
 | 13 | 16:00 · the quiet hour | The owner approves an offer for 4–6 pm (members who said yes, some kept out); a guest's phone gets the notification; a number deleted on request. | offers, customers, delete a number, you approve |
 | 14 | 17:00 · the door | A guest's 5-star review goes to Google; the manager closes a complaint with its cause and fix. | reviews and complaints |
 | 15 | 23:00 · closing | The till: cash should be / counted / short, today's sales, best sellers, the hourly chart. | till, sales charts, today |

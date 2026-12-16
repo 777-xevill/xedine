@@ -60,7 +60,7 @@ describe('home page plans', () => {
     expect(PLAN_ROWS.filter((r) => r.soon).map((r) => r.id)).toEqual([]);
   });
 
-  it('Starter: no QR code system, delivery apps or member card; 10 AI, 3 strongest, 3 posters, 3 videos a week', () => {
+  it('Starter: no QR code system, delivery apps or member card; 10 AI and 3 strongest a week', () => {
     const s = plan('starter');
     const out = PLAN_ROWS.filter((r) => s.without.has(r.id));
     expect(out.map((r) => r.id)).toEqual([
@@ -75,19 +75,15 @@ describe('home page plans', () => {
     expect(s.limits).toEqual([
       { id: 'assistant', limit: { n: 10, per: 'week' } },
       { id: 'deepAi', limit: { n: 3, per: 'week' } },
-      { id: 'posters', limit: { n: 3, per: 'week' } },
-      { id: 'videos', limit: { n: 3, per: 'week' } },
     ]);
   });
 
-  it('Pro: everything; everyday AI unlimited, strongest 20 a week, 5 posters and 2 videos a day', () => {
+  it('Pro: everything; everyday AI unlimited, strongest 20 a week', () => {
     const p = plan('pro');
     // Everything but the Partner plan's team.
     expect([...p.without]).toEqual(['doneForYou']);
     expect(limitOf(p, 'assistant')).toBe('unlimited');
     expect(limitOf(p, 'deepAi')).toEqual({ n: 20, per: 'week' });
-    expect(limitOf(p, 'posters')).toEqual({ n: 5, per: 'day' });
-    expect(limitOf(p, 'videos')).toEqual({ n: 2, per: 'day' });
   });
 
   it('Partner: $250, the team counted (no unlimited promises), the strongest AI above Pro', () => {

@@ -1,6 +1,6 @@
 import { Camera, Clapperboard, Share2 } from 'lucide-react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ActionForm } from '@/components/action-form';
 import { SocialLogoField } from '@/components/social-logo-field';
@@ -30,6 +30,7 @@ import {
   saveTikTokModeAction,
 } from '@/modules/social/actions';
 import { getOrgContext } from '@/modules/tenancy/context';
+import { getEnabledFeatures } from '@/modules/tenancy/shell';
 
 const NOTICES = {
   connected: 'success',
@@ -67,6 +68,9 @@ export default async function SocialSettingsPage({
   const [{ org }, { meta, tiktok }] = await Promise.all([params, searchParams]);
   const ctx = await getOrgContext(org);
   if (!ctx.isOwner) notFound();
+  // Posters and videos are switched on first, on the Growth page (ADR 0069).
+  if (!(await getEnabledFeatures(ctx.org.id)).includes('growth'))
+    redirect(`/${ctx.org.slug}/growth`);
   const [t, tw] = await Promise.all([
     getTranslations('social.settings'),
     getTranslations('weekdays'),

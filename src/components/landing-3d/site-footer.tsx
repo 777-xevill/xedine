@@ -16,8 +16,6 @@ const FEATURE_ROWS: readonly PlanRowId[] = [
   'stock',
   'leaks',
   'dishProfit',
-  'posters',
-  'videos',
   'tableQr',
   'memberCard',
   'forecast',

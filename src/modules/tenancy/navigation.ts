@@ -19,6 +19,7 @@ export const FEATURE_KEYS = [
   'branches',
   'compliance',
   'staffRecords',
+  'growth',
 ] as const;
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
 
@@ -106,8 +107,6 @@ const CORE: LinkRule[] = [
   // Table QR (ADR 0045): the QR code on every table, so it is never switched off.
   { key: 'tableQr', path: '/table-qr', roles: ['owner', 'manager'] },
   { key: 'complaints', path: '/complaints', roles: ['owner', 'manager'] },
-  // Growth (ADR 0040, 0058): a new restaurant must find it on day one, so no switch hides it.
-  { key: 'growth', path: '/growth', roles: ['owner', 'manager'] },
 ];
 
 const OPTIONAL: LinkRule[] = [
@@ -132,6 +131,9 @@ const OPTIONAL: LinkRule[] = [
   { key: 'benchmarks', path: '/benchmarks', roles: MONEY, feature: 'branches' },
   { key: 'compliance', path: '/compliance', roles: LEADS, feature: 'compliance' },
   { key: 'staffRecords', path: '/staff/records', roles: LEADS, feature: 'staffRecords' },
+  // Posters and videos (ADR 0040, 0058, 0069): AI-made, so off until the owner asks for them. Unlike the
+  // other switches this one is also checked by the page, the actions and the autopilot job.
+  { key: 'growth', path: '/growth', roles: ['owner', 'manager'], feature: 'growth' },
 ];
 
 const SETTINGS: LinkRule[] = [
@@ -140,7 +142,7 @@ const SETTINGS: LinkRule[] = [
   { key: 'assistantRules', path: '/settings/assistant', roles: ['owner'] },
   { key: 'team', path: '/team', roles: ['owner'] },
   { key: 'telegram', path: '/settings/telegram', roles: ['owner'] },
-  { key: 'social', path: '/settings/social', roles: ['owner'] },
+  { key: 'social', path: '/settings/social', roles: ['owner'], feature: 'growth' },
   { key: 'memberCard', path: '/settings/member-card', roles: ['owner'] },
   { key: 'staff', path: '/staff', roles: ['owner', 'manager'] },
   { key: 'branchSetup', path: '/branch', roles: ['owner', 'manager'] },
@@ -263,7 +265,9 @@ export function buildNavigation(input: {
     (r) =>
       has(r.roles) && !coreByRole.includes(r) && r.feature && input.enabled.includes(r.feature),
   ).map(link);
-  const settings = SETTINGS.filter((r) => has(r.roles)).map(link);
+  const settings = SETTINGS.filter(
+    (r) => has(r.roles) && (!r.feature || input.enabled.includes(r.feature)),
+  ).map(link);
   return {
     core,
     more,

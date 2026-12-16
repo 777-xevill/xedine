@@ -576,30 +576,6 @@ export const BEATS: Beat[] = [
     screens: { scale: 'scale', stock: 'stockDown' },
   },
   {
-    id: 'social',
-    hour: 15,
-    night: 0,
-    pace: 0.6,
-    features: ['posters', 'videos'],
-    cam: [
-      shot(0, [3.45, -1.85, 1.15], [-1, -0.3], 2.4, 1.55, 46),
-      shot(1, POSTER, [-1, 0], 1.08, 1.6, 40, [0.5, 0.72]),
-    ],
-    path: [[1.7, -2.05, 1.6]],
-    hop: true,
-    xedine: {
-      route: [
-        { at: 0, pos: [3.4, -2.4, 0.82] },
-        { at: 0.5, pos: [3.4, -2.4, 0.82] },
-        { at: 0.9, pos: [0.95, -1.9, 0.82] },
-      ],
-      look: POSTER,
-      move: 'AN_Point',
-    },
-    cast: [],
-    screens: { poster: 'poster' },
-  },
-  {
     id: 'offer',
     hour: 16,
     night: 0,

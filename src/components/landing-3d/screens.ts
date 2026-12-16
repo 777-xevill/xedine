@@ -800,56 +800,16 @@ const scale: Painter = (ui, t, x) => {
   });
 };
 
-const poster: Painter = (ui, t, x) => {
+/** The café's own framed poster by the counter: part of the room, not a screen of a moment (ADR 0069). */
+const poster: Painter = (ui, _t, x) => {
   const { ctx, w, h } = ui;
-  const stage = t < 0.25 ? 0 : t < 0.5 ? 1 : 2;
-  // The real photo (stage 0), cut out (1), on a designed poster (2).
-  ctx.fillStyle = stage === 2 ? ui.c.yellow : ui.c.grey;
-  if (stage === 0) {
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, 'rgb(122, 94, 70)');
-    g.addColorStop(1, 'rgb(64, 46, 34)');
-    ctx.fillStyle = g;
-  }
+  ctx.fillStyle = ui.c.yellow;
   ctx.fillRect(0, 0, w, h);
-  if (stage === 2) {
-    ui.box(-60, h * 0.5, w + 120, h * 0.62, 200, ui.c.grey, 0.92);
-  }
-  if (stage === 1) {
-    ctx.beginPath();
-    ctx.arc(w / 2, h * 0.5, w * 0.36, 0, Math.PI * 2);
-    ctx.strokeStyle = ui.c.silver;
-    ctx.lineWidth = 10;
-    ctx.setLineDash([24, 16]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-  ui.emoji('☕', w / 2, h * (stage === 2 ? 0.4 : 0.5), w * 0.46);
-  if (stage === 0) ui.chip(x.w.poster ?? '', 30, 60, 28, 'yellow');
-  if (stage === 1)
-    ui.text(x.w.posterCut ?? '', w / 2, h - 90, 30, { weight: 700, align: 'center', max: w - 40 });
-  if (stage === 2) {
-    ui.para(x.w.posterHead ?? '', 40, 86, w - 80, 58, { weight: 800, color: ui.c.grey });
-    ui.text(x.poster.price, w / 2, h * 0.66, 66, { weight: 800, align: 'center' });
-    ui.text(x.brand, w / 2, h * 0.745, 34, { weight: 800, align: 'center', alpha: 0.85 });
-    // The poster and the video are ready for the owner.
-    const done = step(t, 0.78, 0.06);
-    if (done > 0) {
-      const top = h - 104;
-      ui.box(24, top, w - 48, 80, 30, ui.c.silver, 0.97 * done);
-      ui.text(x.w.posterReady ?? '', 52, top + 40, 34, {
-        weight: 800,
-        color: ui.c.grey,
-        alpha: done,
-      });
-      ui.text(`▶ ${x.w.video ?? ''}`, w - 52, top + 40, 26, {
-        weight: 700,
-        color: ui.c.grey,
-        align: 'right',
-        alpha: done,
-      });
-    }
-  }
+  ui.box(-60, h * 0.5, w + 120, h * 0.62, 200, ui.c.grey, 0.92);
+  ui.emoji('☕', w / 2, h * 0.4, w * 0.46);
+  ui.para(x.w.posterHead ?? '', 40, 86, w - 80, 58, { weight: 800, color: ui.c.grey });
+  ui.text(x.poster.price, w / 2, h * 0.66, 66, { weight: 800, align: 'center' });
+  ui.text(x.brand, w / 2, h * 0.745, 34, { weight: 800, align: 'center', alpha: 0.85 });
 };
 
 /** The till: the order, the member card and the code, the tax, the order to the kitchen, then checkout. */

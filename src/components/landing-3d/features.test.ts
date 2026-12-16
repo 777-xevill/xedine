@@ -56,6 +56,18 @@ describe('every feature, A to Z, in the 3D day (ADR 0064)', () => {
     }
   });
 
+  it('does not advertise AI posters or videos on the public page (the founder, ADR 0069)', () => {
+    for (const lang of ['en', 'bn'] as const) {
+      const { pricing, features, beats, screens } = day[lang];
+      // The drawn café keeps a framed poster on its wall (screens.posterHead): only the words count.
+      const words = Object.values(screens).join(' ');
+      const plans = { ...pricing, partner: null };
+      expect(JSON.stringify({ plans, features, beats, words })).not.toMatch(
+        /posters?\b|\bvideos?\b|পোস্টার|ছোট ভিডিও/i,
+      );
+    }
+  });
+
   it('keeps the moments in the order of the day', () => {
     const hours = BEATS.map((b) => b.hour);
     expect(hours).toEqual([...hours].sort((a, b) => a - b));

@@ -49,8 +49,9 @@ describe('navigation (ADR 0024)', () => {
       'nutrition',
       'tableQr',
       'complaints',
-      'growth',
     ]);
+    // Posters and videos are off until the owner switches them on (ADR 0069).
+    expect(keys(nav.settings)).not.toContain('social');
     expect(nav.more).toEqual([]);
     expect(keys(nav.apps)).toEqual(['pos', 'kds']);
     expect(nav.canChat).toBe(true);
@@ -69,6 +70,15 @@ describe('navigation (ADR 0024)', () => {
     const manager = buildNavigation({ slug: 'd', roles: ['manager'], enabled: ['recipes'] });
     expect(keys(manager.more)).toEqual([]);
     expect(keys(manager.core)).toContain('recipes');
+  });
+
+  it('posters and videos, and their settings, come with one switch (ADR 0069)', () => {
+    const owner = buildNavigation({ slug: 'd', roles: ['owner'], enabled: ['growth'] });
+    expect(keys(owner.more)).toEqual(['growth']);
+    expect(keys(owner.settings)).toContain('social');
+    const manager = buildNavigation({ slug: 'd', roles: ['manager'], enabled: ['growth'] });
+    expect(keys(manager.more)).toEqual(['growth']);
+    expect(keys(manager.settings)).not.toContain('social');
   });
 
   it('a module that is a role’s whole job stays in that role’s core list', () => {

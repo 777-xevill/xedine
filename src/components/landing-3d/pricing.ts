@@ -2,8 +2,8 @@ import type { FeatureId } from './features';
 
 /**
  * The plans on the home page's pricing (the founder, 2026-11-18): Starter at $19, Pro at $27 (the plan Xedine
- * sells most: all of Xedine, the strongest AI 20 times a week, the everyday AI without a limit, 5 posters and 2
- * videos a day) and Partner at $250, the most powerful: all of Pro plus the founder's team doing the work with
+ * sells most: all of Xedine, the strongest AI 20 times a week, and the everyday AI without
+ * a limit) and Partner at $250, the most powerful: all of Pro plus the founder's team doing the work with
  * the restaurant (cinematic films, a visit with a makeover plan, a website, a brand look, custom builds).
  * Starter and Pro list Xedine's big features, each with a tick or a cross. The app does not charge or enforce
  * these plans yet: the `plans` table still holds the taka plans of ADR 0008.
@@ -58,8 +58,6 @@ export const PLAN_ROWS: readonly PlanRow[] = [
   { id: 'dishProfit', features: ['recipes', 'menuProfit', 'costs'] },
   { id: 'stock', features: ['stock', 'estimate', 'stockGuard', 'waste'] },
   { id: 'bazarChat', features: ['telegram', 'purchases'] },
-  { id: 'posters', features: ['posters'] },
-  { id: 'videos', features: ['videos'] },
   { id: 'forecast', features: ['plan', 'weather'] },
   { id: 'foodSafety', features: ['foodSafety', 'dailyChecks'] },
   { id: 'branches', features: ['branches', 'benchmarks'] },
@@ -99,8 +97,6 @@ export const PLANS: readonly Plan[] = [
     limits: [
       { id: 'assistant', limit: { n: 10, per: 'week' } },
       { id: 'deepAi', limit: { n: 3, per: 'week' } },
-      { id: 'posters', limit: { n: 3, per: 'week' } },
-      { id: 'videos', limit: { n: 3, per: 'week' } },
     ],
   },
   {
@@ -112,10 +108,6 @@ export const PLANS: readonly Plan[] = [
     limits: [
       { id: 'assistant', limit: 'unlimited' },
       { id: 'deepAi', limit: { n: 20, per: 'week' } },
-      // A poster is ~20 s on the GitHub runner and one AI dish picture (~110 of Cloudflare's 10,000 free
-      // neurons a day, then ~$0.0012); a video ~1–2 min of runner. 5 + 2 a day costs well under $1 a month.
-      { id: 'posters', limit: { n: 5, per: 'day' } },
-      { id: 'videos', limit: { n: 2, per: 'day' } },
     ],
   },
 ];

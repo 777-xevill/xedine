@@ -18,6 +18,7 @@ import { SocialStudio, type StudioDish, type StudioPosterText } from '@/componen
 import { SocialVideoStudio, type VideoStudioText } from '@/components/social-video-studio';
 import { DishHqPhotoField } from '@/components/dish-hq-photo-field';
 import { ActionForm } from '@/components/action-form';
+import { FeatureToggle } from '@/components/feature-toggle';
 import { saveSocialVideoSettingsAction } from '@/modules/social/actions';
 import {
   countryName,
@@ -45,6 +46,7 @@ import { branchPricesByItem, posterPrice } from '@/modules/social/prices';
 import bn from '@/messages/bn.json';
 import en from '@/messages/en.json';
 import { getOrgContext } from '@/modules/tenancy/context';
+import { getEnabledFeatures } from '@/modules/tenancy/shell';
 import { taxLabel } from '@/modules/tenancy/tax-label';
 
 /**
@@ -175,6 +177,30 @@ export default async function GrowthPage({
     getLocale(),
   ]);
   const loc = locale as Locale;
+  if (!(await getEnabledFeatures(ctx.org.id)).includes('growth')) {
+    return (
+      <>
+        <PageTitle title={t('title')} />
+        <Card className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="font-bold">{t('off.title')}</p>
+            <p className="mt-1 text-sm text-secondary">
+              {ctx.isOwner ? t('off.body') : t('off.askOwner')}
+            </p>
+          </div>
+          {ctx.isOwner ? (
+            <FeatureToggle
+              orgId={ctx.org.id}
+              orgSlug={ctx.org.slug}
+              feature="growth"
+              enabled={false}
+              label={t('off.switch')}
+            />
+          ) : null}
+        </Card>
+      </>
+    );
+  }
   const supabase = await createClient();
   const at = now();
   const [

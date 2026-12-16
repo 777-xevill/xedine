@@ -37,6 +37,7 @@ import {
 } from '@/modules/social/culture';
 import { getOrgContext } from '@/modules/tenancy/context';
 import { mapDbError, type FormState } from '@/modules/tenancy/form-state';
+import { getEnabledFeatures } from '@/modules/tenancy/shell';
 
 /**
  * Social autopilot settings and the owner's own posts (ADR 0040). Settings are the owner's; adding or
@@ -66,6 +67,9 @@ async function placeOf(
     currency: (data?.currency as string | undefined) ?? currencyOf(country),
   };
 }
+
+/** Posters and videos are off until the owner switches them on (Settings → Features, ADR 0069). */
+const growthOn = async (orgId: string) => (await getEnabledFeatures(orgId)).includes('growth');
 
 const optional = (max: number) =>
   z
@@ -99,6 +103,7 @@ export async function saveSocialSettingsAction(
     .filter((d) => Number.isInteger(d) && d >= 0 && d <= 6);
   if (!parsed.success || days.length === 0) return { error: 'invalidInput' };
   const d = parsed.data;
+  if (!(await growthOn(d.orgId))) return { error: 'growthOff' };
   const supabase = await createClient();
   const { error } = await supabase.from('social_settings').upsert({
     org_id: d.orgId,
@@ -176,6 +181,7 @@ export async function requestSocialPostAction(
     .safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: 'invalidInput' };
   const d = parsed.data;
+  if (!(await growthOn(d.orgId))) return { error: 'growthOff' };
   let look: Look | null = null;
   if (d.spec) {
     try {
@@ -254,6 +260,7 @@ export async function draftSocialWordsAction(input: {
   const ctx = await getOrgContext(d.orgSlug);
   if (ctx.org.id !== d.orgId || (!ctx.roles.includes('owner') && !ctx.roles.includes('manager')))
     return { ok: false, error: 'notAllowed' };
+  if (!(await growthOn(d.orgId))) return { ok: false, error: 'notAllowed' };
   if (!aiConfigured()) return { ok: false, error: 'aiOff' };
   const supabase = await createClient();
   const [{ data: dish }, { data: settings }] = await Promise.all([
@@ -470,6 +477,7 @@ export async function saveSocialVideoSettingsAction(
     .safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: 'invalidInput' };
   const d = parsed.data;
+  if (!(await growthOn(d.orgId))) return { error: 'growthOff' };
   const supabase = await createClient();
   const { error } = await supabase.rpc('save_social_video_settings', {
     p_org: d.orgId,
@@ -504,6 +512,7 @@ export async function requestSocialVideoAction(
     .safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: 'invalidInput' };
   const d = parsed.data;
+  if (!(await growthOn(d.orgId))) return { error: 'growthOff' };
   const items = [
     ...new Set(formData.getAll('dish').filter((v): v is string => typeof v === 'string')),
   ];
@@ -596,6 +605,7 @@ export async function draftSocialVideoWordsAction(input: {
   const ctx = await getOrgContext(d.orgSlug);
   if (ctx.org.id !== d.orgId || (!ctx.roles.includes('owner') && !ctx.roles.includes('manager')))
     return { ok: false, error: 'notAllowed' };
+  if (!(await growthOn(d.orgId))) return { ok: false, error: 'notAllowed' };
   if (!aiConfigured()) return { ok: false, error: 'aiOff' };
   const supabase = await createClient();
   const [{ data: dishes }, { data: settings }, { data: recent }] = await Promise.all([

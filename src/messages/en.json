@@ -143,7 +143,8 @@
     "plannedOrderDate": "Pick today or a day in the next two months.",
     "bazarLineExists": "That item is already on the list: change its amount there.",
     "aiActionExpired": "This was prepared more than a day ago. Ask again for a fresh one.",
-    "aiActionState": "This change was already handled."
+    "aiActionState": "This change was already handled.",
+    "growthOff": "Posters & videos are off. The owner can switch them on in Settings → Features."
   },
   "auth": {
     "signInTitle": "Welcome back",
@@ -3440,6 +3441,10 @@
       "staffRecords": {
         "title": "Staff records",
         "body": "Attendance, advances and salary notes."
+      },
+      "growth": {
+        "title": "Posters & videos",
+        "body": "AI makes posters and short videos from your own dish photos. Off until you switch it on."
       }
     }
   },
@@ -3848,6 +3853,12 @@
         "connectBody": "Xedine can do it for you: open it to see how. Until then you can still make posters here and download them.",
         "autopilot": "Switch the autopilot on",
         "autopilotBody": "Xedine then posts by itself on your posting days."
+      },
+      "off": {
+        "title": "Posters & videos are off",
+        "body": "Xedine can make posters and short videos from your own dish photos with AI. Switch this on only if you want it. Nothing is posted to your pages unless you ask for that too.",
+        "askOwner": "The owner can switch this on in Settings → Features.",
+        "switch": "Posters & videos"
       }
     },
     "studio": {
@@ -5370,7 +5381,7 @@
       },
       "ai": {
         "title": "Numbers and AI",
-        "body": "Numbers come from your own records. Text the AI writes is a suggestion: check it before you act. Anything that reaches people needs your approval, except the social autopilot, which posts by itself only after you switch it on."
+        "body": "Numbers come from your own records. Text the AI writes is a suggestion: check it before you act. Anything that reaches people needs your approval, except the social autopilot, which posts by itself only after you switch it on. Posters and short videos made by AI are off until the owner switches them on."
       },
       "price": {
         "title": "Price",
@@ -5590,12 +5601,6 @@
           "title": "Stock goes down with every order",
           "body": "Each burger takes a bun, the beef and the cheese out of stock: the owner wrote that once. The cook used more cheese than the recipe, and Xedine counts every extra gram as a loss. Dropped fries go in as waste with one button. No counting needed to know what is left."
         },
-        "social": {
-          "time": "15:00",
-          "place": "The counter",
-          "title": "Posters and videos, made for you",
-          "body": "Xedine takes the best seller’s real photo, cuts it out, and designs a poster and a 10-second video. The owner looks, changes the words and downloads them."
-        },
         "offer": {
           "time": "16:00",
           "place": "The quiet hour",
@@ -5810,14 +5815,6 @@
           "name": "Reviews and complaints",
           "line": "Happy guests to Google, unhappy ones to you, every case closed properly."
         },
-        "posters": {
-          "name": "Posters",
-          "line": "Endless designs from your dish photos, with the words written for you."
-        },
-        "videos": {
-          "name": "Short videos",
-          "line": "10-second videos with music and a voice, and special-day greetings."
-        },
         "staffRecords": {
           "name": "Staff records",
           "line": "Attendance in one tap, and private notes."
@@ -5990,11 +5987,7 @@
         "lossLine": "Loss: cheese {grams} over the recipe = {amount}",
         "wasteLine": "Waste: fries dropped (kitchen button) = {amount}",
         "leftNoCount": "Cheese left: about {qty}. No count needed.",
-        "poster": "Best seller this week",
         "posterHead": "Rainy day? Hot latte",
-        "posterCut": "Cut out from the real photo",
-        "posterReady": "Ready ✓",
-        "video": "Video · 10 s",
         "suggests": "Xedine suggests",
         "quietHours": "4–6 pm is quiet: {pct}% fewer bills than lunch",
         "offerLine": "{pct}% off pizza, 4–6 pm",
@@ -6140,8 +6133,6 @@
           "dishProfit": "Profit on every dish",
           "stock": "Stock that keeps count by itself",
           "bazarChat": "Bazar by chat on Telegram",
-          "posters": "Posters from your dish photos",
-          "videos": "Short videos with music and a voice",
           "forecast": "Forecast with weather and holidays",
           "foodSafety": "Food safety and daily checks",
           "branches": "Every branch side by side",
@@ -6158,7 +6149,7 @@
           },
           "pro": {
             "name": "Pro",
-            "body": "All of Xedine: every feature, everyday AI without a limit, and new posters and videos every day."
+            "body": "All of Xedine: every feature, and everyday AI without a limit."
           },
           "partner": {
             "name": "Partner",

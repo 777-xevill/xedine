@@ -2,6 +2,8 @@
  * ADR 0024: Settings → Features. The switches live on org_settings, so they inherit its RLS (every
  * member reads, only the owner writes) and its audit trigger. Presentation only — no access change.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { addMember, admin, asUser, closePool, createOrg } from './harness';
 
@@ -33,6 +35,39 @@ describe('enabled features (org_settings.enabled_features)', () => {
       [org.id],
     );
     expect(row!.after.enabled_features).toEqual(['recipes', 'reviews']);
+  });
+
+  it('posters and videos stay on only for restaurants that already use them (ADR 0069)', async () => {
+    const fresh = await createOrg();
+    const visited = await createOrg();
+    const posting = await createOrg();
+    const connected = await createOrg();
+    // Only opening the page makes a settings row: that is not using it.
+    await admin('insert into public.social_settings (org_id) values ($1)', [visited.id]);
+    await admin('insert into public.social_settings (org_id, autopilot) values ($1, true)', [
+      posting.id,
+    ]);
+    await admin(
+      `insert into public.social_accounts (org_id, platform, external_id, name) values ($1, 'facebook', '123', 'Page')`,
+      [connected.id],
+    );
+    const sql = readFileSync(
+      join(process.cwd(), 'supabase/migrations/20261217000001_growth_switch.sql'),
+      'utf8',
+    );
+    await admin(sql);
+    await admin(sql);
+    const features = async (id: string) =>
+      (
+        await admin<{ enabled_features: string[] }>(
+          'select enabled_features from public.org_settings where org_id = $1',
+          [id],
+        )
+      )[0]!.enabled_features;
+    expect(await features(fresh.id)).toEqual([]);
+    expect(await features(visited.id)).toEqual([]);
+    expect(await features(posting.id)).toEqual(['growth']);
+    expect(await features(connected.id)).toEqual(['growth']);
   });
 
   it('a manager can read the switches but cannot change them', async () => {

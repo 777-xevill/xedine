@@ -335,3 +335,6 @@ longer lists "Social autopilot" and "TikTok"; the 15:00 moment shows the poster 
 Nothing in the app changed: it stays off until the owner switches it on (`social_settings.autopilot` defaults to
 false). The terms of use keep describing it, and payment providers are told about it (ADR 0068), so this is a
 choice of what to advertise, never a way to hide the feature from them.
+
+**Amended 2026-12-16 (ADR 0069):** AI posters and videos left the home page too: the 15:00 moment, two plan rows and
+their limits are gone.

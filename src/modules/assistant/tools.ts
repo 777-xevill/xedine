@@ -1,7 +1,7 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { BaseUnit } from '@/modules/purchasing/lines';
-import { businessDayBounds } from '@/lib/time/business-date';
+import { businessDayBounds, zonedIso } from '@/lib/time/business-date';
 import { findPages, type Access } from './app-guide';
 import { qtyText } from './for-model';
 import { matchItem, type MenuRef, type Window } from './router';
@@ -464,7 +464,8 @@ export async function runTool(
   input: Record<string, unknown>,
   ctx: ToolContext,
 ): Promise<ToolResult> {
-  const as_of = ctx.nowIso;
+  // The model reads this out ("at 11:13"), so it is the restaurant's own clock, never UTC.
+  const as_of = zonedIso(new Date(ctx.nowIso), ctx.tz);
   const window = (WINDOW_ENUM as readonly string[]).includes(String(input.window))
     ? (input.window as Window)
     : 'today';

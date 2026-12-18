@@ -5,9 +5,20 @@ import {
   businessDate,
   businessDayBounds,
   weekday,
+  zonedIso,
   zoneOffsetMinutes,
 } from './business-date';
 import { fixedClock, now, resetClock, setClock } from './clock';
+
+describe('zonedIso', () => {
+  it('reads the wall clock of the restaurant, with its offset', () => {
+    const at = new Date('2026-12-18T20:13:05.400Z');
+    expect(zonedIso(at)).toBe('2026-12-19T02:13:05+06:00');
+    expect(zonedIso(at, 'Asia/Kolkata')).toBe('2026-12-19T01:43:05+05:30');
+    expect(zonedIso(at, 'America/New_York')).toBe('2026-12-18T15:13:05-05:00');
+    expect(new Date(zonedIso(at)).getTime()).toBe(Date.parse('2026-12-18T20:13:05Z'));
+  });
+});
 
 describe('businessDate (shared fixture, mirrored by the SQL test)', () => {
   for (const c of cases.cases) {

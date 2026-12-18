@@ -62,6 +62,14 @@ export function zoneOffsetMinutes(instant: Date, tz: string = DHAKA_TZ): number 
   return Math.round((asUtc - Math.floor(instant.getTime() / 1000) * 1000) / 60_000);
 }
 
+/** The instant as a clock on the wall there reads it, with its offset: 2026-12-18T17:13:05+06:00. */
+export function zonedIso(instant: Date, tz: string = DHAKA_TZ): string {
+  const offset = zoneOffsetMinutes(instant, tz);
+  const local = new Date(instant.getTime() + offset * 60_000).toISOString().slice(0, 19);
+  const abs = Math.abs(offset);
+  return `${local}${offset < 0 ? '-' : '+'}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+}
+
 export function assertCutoff(cutoffMinutes: number): void {
   if (!Number.isInteger(cutoffMinutes) || cutoffMinutes < 0 || cutoffMinutes >= 1440) {
     throw new RangeError(`cutoffMinutes must be an integer in [0, 1440), got ${cutoffMinutes}`);

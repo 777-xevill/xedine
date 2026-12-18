@@ -66,6 +66,7 @@ import { ItemTile } from './item-tile';
 import { MemberCardDialog, ScanCardDialog, UsePointsDialog } from './member-dialogs';
 import type { OutboxEntry } from './outbox';
 import { Receipt } from './Receipt';
+import { billRows } from './local-order';
 import { useTill } from './till-context';
 
 export interface CartItem {
@@ -108,7 +109,9 @@ function Totals({
     <dl className="space-y-1.5 text-sm">
       <div className="flex justify-between gap-3">
         <dt className="text-secondary">{t('subtotal')}</dt>
-        <dd className="text-secondary tabular-nums">{money(amounts.netPoisha)}</dd>
+        <dd className="text-secondary tabular-nums">
+          {money(amounts.netPoisha + (amounts.discountPoisha ?? 0))}
+        </dd>
       </div>
       {amounts.discountPoisha ? (
         <div className="flex justify-between gap-3">
@@ -612,7 +615,7 @@ export function OrderScreen({
         <Totals
           amounts={{
             netPoisha: order.net_poisha,
-            discountPoisha: order.discount_poisha,
+            discountPoisha: billRows(order).discountPoisha,
             vatPoisha: order.vat_poisha,
             serviceChargePoisha: order.service_charge_poisha,
             totalPoisha: order.total_poisha,

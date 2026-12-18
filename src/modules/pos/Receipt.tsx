@@ -6,6 +6,7 @@ import { formatMoney, formatDateTime, type Locale } from '@/lib/i18n/format';
 import { tillPlace } from './till-place';
 import { taxKindOf } from '@/modules/social/culture';
 import type { OrderLine, OrderRow, ReceiptInfo } from './client';
+import { billRows } from './local-order';
 import { useTill } from './till-context';
 
 /**
@@ -39,6 +40,7 @@ export function Receipt({
   const { device } = useTill();
   const money = (poisha: number) =>
     formatMoney(poisha, locale, tillPlace().currency, { poisha: 'always' });
+  const { subtotalPoisha, discountPoisha } = billRows(order);
   const activeLines = lines.filter((l) => l.status === 'active');
   const number =
     order.order_number !== null ? t('orderNumber', { number: order.order_number }) : null;
@@ -85,12 +87,12 @@ export function Receipt({
         <>
           <div className="row">
             <span>{t('subtotal')}</span>
-            <span>{money(order.net_poisha)}</span>
+            <span>{money(subtotalPoisha)}</span>
           </div>
-          {order.discount_poisha > 0 ? (
+          {discountPoisha > 0 ? (
             <div className="row">
               <span>{t('discount')}</span>
-              <span>-{money(order.discount_poisha)}</span>
+              <span>-{money(discountPoisha)}</span>
             </div>
           ) : null}
           <div className="row">

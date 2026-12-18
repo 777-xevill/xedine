@@ -92,6 +92,8 @@ export interface OrderRow {
   vat_poisha: number;
   service_charge_poisha: number;
   discount_poisha: number;
+  /** The discount without its VAT: net_poisha + this is the bill before the discount. Missing on rows saved before 2026-12-18. */
+  discount_net_poisha?: number;
   total_poisha: number;
   channel_id: string;
   table_id: string | null;
@@ -1004,7 +1006,7 @@ export async function closeShift(
 }
 
 const ORDER_COLUMNS =
-  'id, order_status, payment_status, order_number, invoice_no, provisional_receipt_no, net_poisha, vat_poisha, service_charge_poisha, discount_poisha, total_poisha, channel_id, table_id, customer_id, placed_at';
+  'id, order_status, payment_status, order_number, invoice_no, provisional_receipt_no, net_poisha, vat_poisha, service_charge_poisha, discount_poisha, discount_net_poisha, total_poisha, channel_id, table_id, customer_id, placed_at';
 
 function toOrderRow(r: Record<string, unknown>): OrderRow {
   return {
@@ -1013,6 +1015,7 @@ function toOrderRow(r: Record<string, unknown>): OrderRow {
     vat_poisha: n(r.vat_poisha),
     service_charge_poisha: n(r.service_charge_poisha),
     discount_poisha: n(r.discount_poisha),
+    discount_net_poisha: n(r.discount_net_poisha),
     total_poisha: n(r.total_poisha),
   };
 }

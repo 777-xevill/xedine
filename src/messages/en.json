@@ -45,10 +45,6 @@
     "nameTaken": "That name is already used here.",
     "discountCodeShape": "A code is 4 to 20 letters and numbers, with no spaces.",
     "discountPercent": "Write the discount as a number from 1 to 100.",
-    "discountCode": "Customer's secret code",
-    "discountCodeHint": "Type the code",
-    "useCode": "Use code",
-    "orDiscountYourself": "or give a discount yourself",
     "discountCodeProblem": {
       "notFound": "That code does not work. Check it and try again.",
       "expired": "That code has ended.",
@@ -993,7 +989,11 @@
     "newCashierPin": "PIN (4 to 6 numbers)",
     "newCashierPinHint": "The cashier types this PIN to open the till. They are added to your Staff page too.",
     "newCashierSaving": "Adding…",
-    "receiptTaxNo": "Tax no.: {bin}"
+    "receiptTaxNo": "Tax no.: {bin}",
+    "discountCode": "Customer's secret code",
+    "discountCodeHint": "Type the code",
+    "useCode": "Use code",
+    "orDiscountYourself": "or give a discount yourself"
   },
   "kds": {
     "allStations": "All stations",
@@ -3320,11 +3320,11 @@
     "includesTitle": "Included",
     "aiYes": "AI assistant, drafts and briefs",
     "aiNo": "No AI on this plan",
-    "waYes": "WhatsApp briefs, reminders and campaigns",
+    "waYes": "Daily briefs on Telegram and offers to customers’ phones",
     "waNo": "No WhatsApp on this plan",
     "planBody": {
       "starter": "POS, kitchen screen, orders, cash, the health monitor and the zero-input leak checks.",
-      "growth": "Everything: recipes and menu profit, AI assistant and WhatsApp, purchasing, stock and waste, forecasts, customers and reviews.",
+      "growth": "Everything: recipes and menu profit, AI assistant and Telegram briefs, purchasing, stock and waste, forecasts, customers and reviews.",
       "chain": "Pro for 6 or more branches, with branch comparisons and benchmarks."
     },
     "usageTitle": "This month",
@@ -3346,7 +3346,8 @@
       "failed": "The payment page could not open. Check your connection and try again.",
       "manage": "Your plan is paid by card. To change the card, see receipts or cancel, open your billing portal.",
       "portal": "Open billing portal"
-    }
+    },
+    "priceMonth": "Price a month"
   },
   "admin": {
     "title": "Admin",
@@ -4481,7 +4482,8 @@
       "duel": "Get three of your picture in a row. Alone? Play against me!",
       "guess": "A big blurry picture slowly gets clear. Pick what it is before it is sharp: the sooner, the more points!",
       "rather": "Two choices and everyone picks one. Pick what most of the table picks and you get a point!",
-      "wheel": "Choose what the wheel decides, then spin. No money moves. It is just for fun!"
+      "wheel": "Choose what the wheel decides, then spin. No money moves. It is just for fun!",
+      "love": "One of you answers, the other guesses. See how well you know each other!"
     },
     "hello": "Hi! I am {host}. Your food at {restaurant} is on its way. Want to play while you wait?",
     "openGames": "Games at your table",

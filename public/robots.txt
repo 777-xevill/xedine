@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /landing-preview
+Disallow: /t/
+Disallow: /m/
+Disallow: /c/
+Disallow: /f/
+
+Sitemap: https://xedine.org/sitemap.xml

@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Menu photos for AI recipe drafts are up to 5 MB (src/modules/recipes/actions.ts).
   experimental: { serverActions: { bodySizeLimit: '6mb' } },
+  // People type /pricing: the prices are a part of the home page.
+  async redirects() {
+    return [{ source: '/pricing', destination: '/#pricing', permanent: false }];
+  },
   async headers() {
     return [
       {

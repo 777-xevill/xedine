@@ -49,6 +49,9 @@ export default async function BillingPage({
   const status = b.status as keyof typeof TONE;
   const bdt = (v: unknown) => formatMoney(Number(v ?? 0), loc, 'BDT', { poisha: 'never' });
 
+  // Starter and Pro cost what the home page says, for the restaurant; only the chain plan is priced per branch.
+  const listed = PLANS.find((p) => p.code === (b.plan_code === 'growth' ? 'pro' : b.plan_code));
+
   // Card checkout through Polar (ADR 0071): used whenever it is set up, and then Paddle's is not shown.
   const polarReady =
     Boolean(
@@ -203,14 +206,25 @@ export default async function BillingPage({
       ) : null}
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={t('branches')} value={formatNumber(Number(b.branches), loc)} />
-        <Stat label={t('pricePerBranch')} value={bdt(b.price_per_branch_poisha)} />
-        <Stat
-          label={t('discount')}
-          value={
-            Number(b.pilot_discount_bps) > 0 ? formatBps(Number(b.pilot_discount_bps), loc) : '—'
-          }
-        />
-        <Stat label={t('monthly')} value={bdt(b.monthly_amount_poisha)} />
+        {listed ? (
+          <Stat
+            label={t('priceMonth')}
+            value={formatMoney(listed.minor, loc, listed.currency, { poisha: 'never' })}
+          />
+        ) : (
+          <>
+            <Stat label={t('pricePerBranch')} value={bdt(b.price_per_branch_poisha)} />
+            <Stat
+              label={t('discount')}
+              value={
+                Number(b.pilot_discount_bps) > 0
+                  ? formatBps(Number(b.pilot_discount_bps), loc)
+                  : '—'
+              }
+            />
+            <Stat label={t('monthly')} value={bdt(b.monthly_amount_poisha)} />
+          </>
+        )}
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         <Card>

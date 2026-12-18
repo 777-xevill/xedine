@@ -15,6 +15,20 @@ export interface LocalLineInput {
   note?: string;
 }
 
+/**
+ * The bill's first two rows: the subtotal before the discount, and the discount taken from it. Both are
+ * without VAT, so subtotal − discount + VAT + service charge is exactly the total the customer pays.
+ */
+export function billRows(
+  order: Pick<OrderRow, 'net_poisha' | 'discount_poisha' | 'discount_net_poisha'>,
+): {
+  subtotalPoisha: number;
+  discountPoisha: number;
+} {
+  const discountPoisha = order.discount_net_poisha ?? order.discount_poisha;
+  return { subtotalPoisha: order.net_poisha + discountPoisha, discountPoisha };
+}
+
 export function buildLocalOrder(args: {
   orderId: string;
   lines: LocalLineInput[];
@@ -43,6 +57,7 @@ export function buildLocalOrder(args: {
       vat_poisha: total.vatPoisha,
       service_charge_poisha: total.serviceChargePoisha,
       discount_poisha: total.discountNetPoisha,
+      discount_net_poisha: total.discountNetPoisha,
       total_poisha: total.totalPoisha,
       channel_id: args.channelId,
       table_id: args.tableId,

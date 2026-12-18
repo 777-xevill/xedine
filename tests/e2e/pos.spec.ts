@@ -63,7 +63,7 @@ test.describe.serial('a sale from till to kitchen to receipt', () => {
     await page.getByRole('button', { name: 'Pair device' }).click();
     await page.getByRole('button', { name: 'Rahim' }).click();
     await pressPin(page, '1234');
-    await page.getByLabel('Opening float').fill('500');
+    await page.getByLabel('Cash in the drawer').fill('500');
     await page.getByRole('button', { name: 'Open shift' }).click();
 
     // Ring up two Kacchi and send them to the kitchen.

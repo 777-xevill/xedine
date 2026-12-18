@@ -34,6 +34,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t('appName'), template: `%s · ${t('appName')}` },
     description: t('tagline'),
     applicationName: t('appName'),
+    metadataBase: new URL('https://xedine.org'),
+    // The card WhatsApp, Facebook and X show for a shared link; its picture is opengraph-image.png.
+    openGraph: {
+      type: 'website',
+      siteName: t('appName'),
+      title: t('appName'),
+      description: t('tagline'),
+    },
+    twitter: { card: 'summary_large_image' },
     // The installable app and the Android app on Google Play read this (ADR 0065).
     manifest: '/manifest.webmanifest',
   };

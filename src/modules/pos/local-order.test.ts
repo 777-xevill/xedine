@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyTender, buildLocalOrder, provisionalReceiptNo } from './local-order';
+import { applyTender, billRows, buildLocalOrder, provisionalReceiptNo } from './local-order';
 
 let n = 0;
 const lineId = () => `line-${++n}`;
@@ -52,6 +52,22 @@ describe('local order totals', () => {
     });
     expect(order.total_poisha).toBe(9_000);
     expect(order.net_poisha + order.vat_poisha).toBe(9_000);
+  });
+});
+
+describe('billRows', () => {
+  it('shows a subtotal that minus the discount, plus VAT, is the total (760 with 10% off and 5% VAT inside)', () => {
+    const order = { net_poisha: 65_143, discount_poisha: 7_600, discount_net_poisha: 7_238 };
+    const { subtotalPoisha, discountPoisha } = billRows(order);
+    expect(subtotalPoisha).toBe(72_381);
+    expect(subtotalPoisha - discountPoisha + 3_257).toBe(68_400);
+  });
+
+  it('reads a row saved on the till before the net discount was stored', () => {
+    expect(billRows({ net_poisha: 68_400, discount_poisha: 7_600 })).toEqual({
+      subtotalPoisha: 76_000,
+      discountPoisha: 7_600,
+    });
   });
 });
 

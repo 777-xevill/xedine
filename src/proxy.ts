@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
+import { isAuthRetryableFetchError, isAuthSessionMissingError } from '@supabase/supabase-js';
 import { NextResponse, type NextRequest } from 'next/server';
 import { APP_COOKIE, APP_COOKIE_MAX_AGE, APP_COOKIE_VALUE, isAppLaunch } from '@/lib/android-app';
 
@@ -67,14 +68,20 @@ export async function proxy(request: NextRequest) {
   // getUser() validates the token with the auth server; getSession() would trust a cookie.
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
+  // "Could not ask" is not "signed out": the page asks again itself, and RLS guards every row.
+  const unknown = !user && isAuthRetryableFetchError(error);
+  if (error && !isAuthSessionMissingError(error)) {
+    console.warn('proxy auth', error.name, error.status, error.message);
+  }
 
   const { pathname, search } = request.nextUrl;
 
   // The Android app (ADR 0065) opens /?source=app. Someone signed out goes straight to sign-in, not
   // to the 3D café; someone signed in goes on to their restaurant (the home page does that).
   const appLaunch = isAppLaunch(pathname, request.nextUrl.searchParams);
-  if (appLaunch && !user) {
+  if (appLaunch && !user && !unknown) {
     const signIn = request.nextUrl.clone();
     signIn.pathname = '/sign-in';
     signIn.search = '';
@@ -82,7 +89,7 @@ export async function proxy(request: NextRequest) {
   }
 
   const isPublic = pathname === '/' || PUBLIC_PREFIXES.some((p) => pathname.startsWith(p));
-  if (!user && !isPublic) {
+  if (!user && !unknown && !isPublic) {
     const redirect = request.nextUrl.clone();
     redirect.pathname = '/sign-in';
     redirect.search = `?next=${encodeURIComponent(pathname + search)}`;
@@ -109,6 +116,6 @@ export const config = {
     // The landing page's 3D files (ADR 0064) are public, static and fetched by every visitor.
     // The web manifest and /.well-known/assetlinks.json (ADR 0065) must load signed out: Chrome and
     // Google Play read them to trust the Android app.
-    '/((?!_next/static|_next/image|favicon.ico|sw\\.js|offline\\.html|brand/|landing/|\\.well-known/|manifest\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|glb|ktx2)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|sw\\.js|offline\\.html|brand/|landing/|\\.well-known/|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|glb|ktx2)$).*)',
   ],
 };

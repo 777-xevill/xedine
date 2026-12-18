@@ -18,8 +18,9 @@ const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 const latinDigits = (s: string) => s.replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
 
 // Split on new lines, semicolons, the Bangla full stop (দাঁড়ি), and commas that are not a thousands
-// separator ("1,800" stays one number; "1800, piyaj" splits).
-const SEGMENTS = /\r?\n|;|।|,(?!\d{3}(?!\d))/;
+// separator ("1,800" stays one number; "1800, piyaj" splits). Speech is written in sentences, so a full stop
+// before the next word splits too ("1800 taka. Onion 5 kg"; "2.5" and "tk. 300" stay whole).
+const SEGMENTS = /\r?\n|;|।|,(?!\d{3}(?!\d))|\.(?=\s+\p{L})/u;
 
 const TAKA = String.raw`(?:৳|tk\.?|taka|টাকা|/-)`;
 // "3 din", "3 diner", "৩ দিনের জন্য", "3 days", "for 3 days" (ADR 0029).
@@ -39,7 +40,10 @@ export function parseBazarText(text: string): BazarText {
   const unread: string[] = [];
   let days: number | undefined;
   for (const raw of latinDigits(text).split(SEGMENTS)) {
-    const segment = raw.replace(/\s+/g, ' ').trim();
+    const segment = raw
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/\s*[.!]+$/, '');
     if (!segment) continue;
     const listDays = Number(LIST_DAYS.exec(segment)?.groups?.days);
     if (listDays >= 1 && listDays <= MAX_DAYS) {

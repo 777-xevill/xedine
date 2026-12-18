@@ -11,6 +11,20 @@ const line = (name: string, qty: number, unit: string, total: number) => ({
 });
 
 describe('parseBazarText', () => {
+  it('reads a spoken list, which ends in a full stop and may be whole sentences', () => {
+    expect(
+      parseBazarText('Chicken 10 kilos 1800 টাকা, Onion 2.5 kilos tk. 300. Eggs 2 dozen 330 taka.'),
+    ).toEqual({
+      lines: [
+        line('Chicken', 10, 'kilos', 1800),
+        line('Onion', 2.5, 'kilos', 300),
+        line('Eggs', 2, 'dozen', 330),
+      ],
+      unread: [],
+    });
+    expect(parseBazarText('How much did we sell today.').lines).toEqual([]);
+  });
+
   it('reads Banglish, one item per line, units attached or apart', () => {
     expect(parseBazarText('murgi 10 kg 1800\npiyaj 5kg 300\ndim 2 dozen 330 tk')).toEqual({
       lines: [

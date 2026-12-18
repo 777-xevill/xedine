@@ -27,5 +27,8 @@ the database (350 comparisons over three periods, 3 not runnable: a restaurant w
 transaction that was rolled back.
 
 ## Limits
-The first visit after a quiet spell is still slower: the database has to read from disk. No physical printer was
-available, so the paper size is proven with print-to-PDF only.
+**The pages of a restaurant with a year of data are still slow on the free database.** Timed in a browser after this
+change, one page at a time: Stock 3–18 s (one error), Branches 5–11 s, Benchmarks 3–12 s, Food safety 3–9 s, Home
+2–6 s, Sales 1–2 s. The same call takes 0.3 s when repeated and 2.7–3.7 s after about half a minute unused, with no
+disk reads, and four at once take three times as long each: the pattern of a server short of memory and processor.
+More SQL work cannot cure that. No physical printer was available, so the paper size is proven with print-to-PDF only.

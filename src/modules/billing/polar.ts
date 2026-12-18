@@ -66,11 +66,22 @@ export async function verifyPolarSignature(
   return false;
 }
 
-/** The Polar product each plan is sold as: `POLAR_PRODUCT_STARTER` and `POLAR_PRODUCT_PRO`. */
+export type Billing = 'monthly' | 'yearly';
+
+/** The env name of the Polar product a plan is sold as, paid monthly or yearly (25% off). */
+export function productEnvName(plan: 'starter' | 'pro', billing: Billing): string {
+  return `POLAR_PRODUCT_${plan.toUpperCase()}${billing === 'yearly' ? '_YEARLY' : ''}`;
+}
+
+/** The Polar products the plans are sold as: `POLAR_PRODUCT_STARTER`, `POLAR_PRODUCT_PRO` and their `_YEARLY`. */
 export function productMapFromEnv(env: Record<string, string | undefined>): Map<string, PaidPlan> {
   const map = new Map<string, PaidPlan>();
-  if (env.POLAR_PRODUCT_STARTER) map.set(env.POLAR_PRODUCT_STARTER, 'starter');
-  if (env.POLAR_PRODUCT_PRO) map.set(env.POLAR_PRODUCT_PRO, 'growth');
+  for (const billing of ['monthly', 'yearly'] as const) {
+    const starter = env[productEnvName('starter', billing)];
+    const pro = env[productEnvName('pro', billing)];
+    if (starter) map.set(starter, 'starter');
+    if (pro) map.set(pro, 'growth');
+  }
   return map;
 }
 

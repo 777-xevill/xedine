@@ -7,6 +7,7 @@ import { createClient } from '@/lib/db/supabase-server';
 import { publicEnv } from '@/lib/env';
 import { getOrgContext } from '@/modules/tenancy/context';
 import { orgSeal } from './paddle';
+import { productEnvName, type Billing } from './polar';
 import { createPolarCheckout, createPolarPortal } from './polar-api';
 
 /**
@@ -31,10 +32,10 @@ const billingUrl = (orgSlug: string) => `${publicEnv().NEXT_PUBLIC_SITE_URL}/${o
 export async function startCheckoutAction(
   orgSlug: string,
   plan: 'starter' | 'pro',
+  billing: Billing = 'monthly',
 ): Promise<CheckoutResult> {
   const ctx = await payingContext(orgSlug);
-  const productId =
-    plan === 'pro' ? process.env.POLAR_PRODUCT_PRO : process.env.POLAR_PRODUCT_STARTER;
+  const productId = process.env[productEnvName(plan, billing === 'yearly' ? 'yearly' : 'monthly')];
   const sealSecret = process.env.POLAR_SEAL_SECRET;
   if (!ctx || !productId || !sealSecret) return { error: 'failed' };
   const supabase = await createClient();

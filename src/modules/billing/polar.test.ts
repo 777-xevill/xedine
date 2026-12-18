@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   interpretPolarEvent,
+  productEnvName,
   productMapFromEnv,
   statusFromPolar,
   verifyPolarSignature,
@@ -45,6 +46,25 @@ describe('Polar signature', () => {
     expect(await verifyPolarSignature(BODY, { ...headers(sig), id: null }, SECRET, NOW)).toBe(
       false,
     );
+  });
+});
+
+describe('Polar products', () => {
+  it('maps monthly and yearly products to their plan', () => {
+    const map = productMapFromEnv({
+      POLAR_PRODUCT_STARTER: 's',
+      POLAR_PRODUCT_PRO: 'p',
+      POLAR_PRODUCT_STARTER_YEARLY: 'sy',
+      POLAR_PRODUCT_PRO_YEARLY: 'py',
+    });
+    expect([...map.entries()]).toEqual([
+      ['s', 'starter'],
+      ['p', 'growth'],
+      ['sy', 'starter'],
+      ['py', 'growth'],
+    ]);
+    expect(productEnvName('pro', 'yearly')).toBe('POLAR_PRODUCT_PRO_YEARLY');
+    expect(productEnvName('starter', 'monthly')).toBe('POLAR_PRODUCT_STARTER');
   });
 });
 

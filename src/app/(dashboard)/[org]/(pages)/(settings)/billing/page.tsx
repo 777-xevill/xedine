@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { APP_COOKIE, isAppCookie } from '@/lib/android-app';
 import { StatusBadge } from '@/components/ui/badge';
 import { Card, CardTitle, Hint, PageTitle, Stat } from '@/components/ui/form';
-import { PLANS } from '@/components/landing-3d/pricing';
+import { PLANS, YEARLY_OFF_PERCENT, yearlyMonthly } from '@/components/landing-3d/pricing';
 import { PolarButtons } from '@/components/polar-buttons';
 import { SubscribeButtons } from '@/components/subscribe-buttons';
 import { createClient } from '@/lib/db/supabase-server';
@@ -58,17 +58,43 @@ export default async function BillingPage({
       process.env.POLAR_PRODUCT_STARTER &&
       process.env.POLAR_PRODUCT_PRO,
     ) && !inApp;
+  // Yearly (25% off, the home page's price) is on sale once both yearly products are set.
+  const yearlyReady = Boolean(
+    process.env.POLAR_PRODUCT_STARTER_YEARLY && process.env.POLAR_PRODUCT_PRO_YEARLY,
+  );
   const polarOptions =
     status === 'active'
       ? []
-      : PLANS.map((p) => ({
-          plan: p.code,
-          featured: p.featured,
-          label: t('subscribe.choose', {
-            plan: t(`subscribe.names.${p.code}`),
-            price: formatMoney(p.minor, loc, p.currency, { poisha: 'never' }),
-          }),
-        }));
+      : PLANS.flatMap((p) => [
+          {
+            plan: p.code,
+            billing: 'monthly' as const,
+            featured: p.featured,
+            label: t('subscribe.choose', {
+              plan: t(`subscribe.names.${p.code}`),
+              price: formatMoney(p.minor, loc, p.currency, { poisha: 'never' }),
+            }),
+          },
+          ...(yearlyReady
+            ? [
+                {
+                  plan: p.code,
+                  billing: 'yearly' as const,
+                  featured: p.featured,
+                  label: t('subscribe.chooseYear', {
+                    plan: t(`subscribe.names.${p.code}`),
+                    price: formatMoney(yearlyMonthly(p.minor) * 12, loc, p.currency, {
+                      poisha: 'never',
+                    }),
+                  }),
+                },
+              ]
+            : []),
+        ]);
+  // The billing picked on the plans before sign-up (saved on the account) is shown first.
+  const { data: who } = await supabase.auth.getUser();
+  const startBilling: 'monthly' | 'yearly' =
+    who.user?.user_metadata?.plan_billing === 'yearly' ? 'yearly' : 'monthly';
   // The portal exists only for a restaurant that has paid through Polar (every such change is audited).
   const { count: polarPayments } = polarReady
     ? await supabase
@@ -138,6 +164,17 @@ export default async function BillingPage({
             justPaid={paid === '1' && status !== 'active'}
             waiting={t('subscribe.waiting')}
             failed={t('subscribe.failed')}
+            startBilling={startBilling}
+            billingLabels={
+              yearlyReady
+                ? {
+                    monthly: t('subscribe.monthly'),
+                    yearly: t('subscribe.yearly', {
+                      pct: formatNumber(YEARLY_OFF_PERCENT, loc),
+                    }),
+                  }
+                : undefined
+            }
           />
         </Card>
       ) : null}

@@ -45,7 +45,7 @@ function useMoney() {
  * yearly switch, the free days and how to pay after them. Picking Starter or Pro goes on to the account form
  * with the plan in the address; Partner is "Talk to us", as on the home page.
  */
-export function PlanPicker({ next }: { next?: string }) {
+export function PlanPicker({ next, inApp }: { next?: string; inApp?: boolean }) {
   const t = useTranslations('landing3d.day.pricing');
   const ta = useTranslations('auth.plan');
   const { n, month } = useMoney();
@@ -176,7 +176,7 @@ export function PlanPicker({ next }: { next?: string }) {
         })}
       </ul>
 
-      <PayLine days={days} />
+      {inApp ? null : <PayLine days={days} />}
     </div>
   );
 }
@@ -198,7 +198,16 @@ function PayLine({ days }: { days: string }) {
  * in a cookie so it survives Google, Facebook, X or phone sign-in; it is saved on the account when the
  * restaurant is made.
  */
-export function PlanChosen({ choice, next }: { choice: PlanChoice; next?: string }) {
+export function PlanChosen({
+  choice,
+  next,
+  inApp,
+}: {
+  choice: PlanChoice;
+  next?: string;
+  /** Inside the Play Store app, no payment method is named (ADR 0065). */
+  inApp?: boolean;
+}) {
   const t = useTranslations('landing3d.day.pricing');
   const ta = useTranslations('auth.plan');
   const { n, month } = useMoney();
@@ -236,7 +245,7 @@ export function PlanChosen({ choice, next }: { choice: PlanChoice; next?: string
           {ta('change')}
         </Link>
       </div>
-      <PayLine days={n(TRIAL_DAYS)} />
+      {inApp ? null : <PayLine days={n(TRIAL_DAYS)} />}
     </div>
   );
 }

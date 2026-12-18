@@ -61,6 +61,7 @@ import {
   type PickedItem,
 } from './dialogs';
 import { CashierHelper } from './cashier-helper';
+import { PaperWidthChoice } from './paper-width';
 import { getTillView, setTillView, type TillView } from './device-storage';
 import { ItemTile } from './item-tile';
 import { MemberCardDialog, ScanCardDialog, UsePointsDialog } from './member-dialogs';
@@ -674,10 +675,13 @@ export function OrderScreen({
           </Button>
         ) : null}
         {anySent && receipt ? (
-          <Button variant="secondary" className="w-full" onClick={() => window.print()}>
-            <Printer aria-hidden className="size-4" />
-            {t('printKot')}
-          </Button>
+          <>
+            <Button variant="secondary" className="w-full" onClick={() => window.print()}>
+              <Printer aria-hidden className="size-4" />
+              {t('printKot')}
+            </Button>
+            <PaperWidthChoice />
+          </>
         ) : null}
         {!closed && unpaid ? (
           <>
@@ -986,6 +990,7 @@ export function ReceiptScreen({
         ) : null}
         {local ? <p className="mt-3 text-xs text-secondary">{t('provisionalNote')}</p> : null}
       </div>
+      {receipt && !cancelled ? <PaperWidthChoice /> : null}
       <div className="flex flex-wrap justify-center gap-2">
         {receipt && !cancelled ? (
           <Button variant="secondary" size="lg" onClick={() => window.print()}>

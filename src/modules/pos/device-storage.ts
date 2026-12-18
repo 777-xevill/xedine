@@ -118,3 +118,9 @@ const VIEW_KEY = 'xedine.pos.view';
 export const getTillView = (): TillView =>
   safeGet<string>(VIEW_KEY) === 'photo' ? 'photo' : 'text';
 export const setTillView = (view: TillView): void => safeSet(VIEW_KEY, view);
+
+/** The paper in this till's receipt printer, in millimetres. Each till has its own printer. */
+export type PaperWidth = '80' | '58';
+const PAPER_KEY = 'xedine.pos.paper';
+export const getPaperWidth = (): PaperWidth => (safeGet<string>(PAPER_KEY) === '58' ? '58' : '80');
+export const setPaperWidth = (width: PaperWidth): void => safeSet(PAPER_KEY, width);

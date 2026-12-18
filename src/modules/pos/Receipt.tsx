@@ -1,12 +1,16 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { QrCode } from '@/components/qr-code';
 import { formatMoney, formatDateTime, type Locale } from '@/lib/i18n/format';
 import { tillPlace } from './till-place';
 import { taxKindOf } from '@/modules/social/culture';
 import type { OrderLine, OrderRow, ReceiptInfo } from './client';
 import { billRows } from './local-order';
+import { usePaperWidth } from './paper-width';
+import { rollPageRule } from './print-page';
 import { useTill } from './till-context';
 
 /**
@@ -38,6 +42,25 @@ export function Receipt({
   const t = useTranslations('pos');
   const tp = useTranslations('place');
   const { device } = useTill();
+  const width = usePaperWidth();
+  const sheet = useRef<HTMLDivElement>(null);
+  // The paper's size goes with the sheet: as wide as the roll, as long as this receipt.
+  useEffect(() => {
+    const el = sheet.current;
+    if (!el) return;
+    const style = document.createElement('style');
+    document.head.append(style);
+    const measure = () => {
+      style.textContent = rollPageRule(Number(width), el.offsetHeight);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    measure();
+    return () => {
+      observer.disconnect();
+      style.remove();
+    };
+  }, [width]);
   const money = (poisha: number) =>
     formatMoney(poisha, locale, tillPlace().currency, { poisha: 'always' });
   const { subtotalPoisha, discountPoisha } = billRows(order);
@@ -45,8 +68,10 @@ export function Receipt({
   const number =
     order.order_number !== null ? t('orderNumber', { number: order.order_number }) : null;
 
-  return (
-    <div className="print-sheet">
+  if (typeof document === 'undefined') return null;
+  // Straight under <body>, so the print stylesheet can drop the whole till and print only this.
+  return createPortal(
+    <div ref={sheet} className="print-sheet" data-width={width} aria-hidden>
       {kind === 'receipt' ? (
         <>
           <p className="center bold">{info.legalName ?? info.orgName}</p>
@@ -125,6 +150,7 @@ export function Receipt({
           ) : null}
         </>
       ) : null}
-    </div>
+    </div>,
+    document.body,
   );
 }

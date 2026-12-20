@@ -34,6 +34,8 @@ import { DEFAULT_LOCALE, formatNumber, isLocale } from '@/lib/i18n/format';
 import { cn } from '@/lib/utils';
 import { countryName, TARGET_COUNTRIES } from '@/modules/social/culture';
 import { homeDisplay, homeText } from './fonts';
+import { HeroVideo } from './hero-video';
+import { PhoneMenu } from './phone-menu';
 import { PlatformTabs } from './platform-tabs';
 
 /**
@@ -162,14 +164,17 @@ export async function HomePage() {
             >
               {tc('signUp')}
             </Link>
-            {/* Phones: the same links in a menu that needs no JavaScript. */}
-            <details className="relative md:hidden">
-              <summary
-                aria-label={t('nav.menu')}
-                className="grid size-10 cursor-pointer list-none place-items-center rounded-lg border border-[color:color-mix(in_srgb,var(--home-silver)_25%,transparent)] [&::-webkit-details-marker]:hidden"
-              >
-                <Menu className="size-5" aria-hidden />
-              </summary>
+            {/* Phones: the same links in a menu that works without JavaScript. */}
+            <PhoneMenu
+              summary={
+                <summary
+                  aria-label={t('nav.menu')}
+                  className="grid size-10 cursor-pointer list-none place-items-center rounded-lg border border-[color:color-mix(in_srgb,var(--home-silver)_25%,transparent)] [&::-webkit-details-marker]:hidden"
+                >
+                  <Menu className="size-5" aria-hidden />
+                </summary>
+              }
+            >
               <div className="home-card absolute end-0 top-12 grid w-60 gap-1 p-2 text-[color:var(--home-grey)]">
                 {navLinks.map((l) => (
                   <a
@@ -197,7 +202,7 @@ export async function HomePage() {
                   <LocaleSwitcher />
                 </div>
               </div>
-            </details>
+            </PhoneMenu>
           </div>
         </nav>
       </header>
@@ -434,17 +439,8 @@ type T = Awaited<ReturnType<typeof getTranslations<'home'>>>;
 function HeroFrame({ t, name }: { t: T; name: string }) {
   if (HERO_VIDEO)
     return (
-      <div className="home-frame">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src={HERO_VIDEO.src}
-          poster={HERO_VIDEO.poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
+      <div className="home-frame home-frame-film">
+        <HeroVideo src={HERO_VIDEO.src} poster={HERO_VIDEO.poster} />
       </div>
     );
   return (

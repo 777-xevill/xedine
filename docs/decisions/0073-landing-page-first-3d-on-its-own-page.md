@@ -31,8 +31,12 @@ and a motion graphics video he will send later.
    the frame shows a still made of the app's own cards, with no figures in it.
 
 ## Result
-Same slowed phone: the landing page is fully loaded in ~2.8 s with 476 KB (first paint ~1.9 s); the 3D home
-was 8.6–9.2 s and 2.2 MB.
+Same slowed phone, three runs each (new page on a local production build, the 3D home on the live site):
+the first paint and the main picture are about the same (new 1.8–2.2 s / 2.1–2.5 s, 3D 1.8–2.6 s /
+2.2–3.2 s: the 3D home already showed a picture first). The gain is that there is no 3D to wait for: the
+page is finished in ~2.8 s and 0.48 MB, where the 3D home kept loading until 8.6–9.2 s and 2.2 MB.
+To do after the deploy: measure the live `/` again with time to first byte. If the HTML itself is slow, the
+next fix is on the server (the sign-in check on `/`, the Workers free plan's CPU limit), not on the page.
 
 ## Words
 New `home` namespace in `en.json` and `bn.json`; `landing3d.day.az.bodyElsewhere` for the A–Z list away from

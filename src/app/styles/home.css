@@ -327,3 +327,15 @@
     transition: none;
   }
 }
+
+/* A film keeps its 16:9 on phones too, so nothing of it is cut off. */
+@media (max-width: 639px) {
+  .home-frame.home-frame-film {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* A jump from the bar lands below the sticky bar, not under it. */
+.home :is(#pricing, #everything, #main) {
+  scroll-margin-top: 4.5rem;
+}

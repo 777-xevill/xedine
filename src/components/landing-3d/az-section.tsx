@@ -38,7 +38,12 @@ function firstBeat(id: FeatureId) {
  * "A–Z" behind four glass cards, one per group. Each card: an icon, the group, how many features, a line, then
  * the features as ticked rows that fold under "See more"; a row links back to where the story showed it.
  */
-export const AzSection = memo(function AzSection() {
+export const AzSection = memo(function AzSection({
+  storyHref = '',
+}: {
+  /** Where the story is when this list is not on its page: the home page sends "See it" to /3d (ADR 0073). */
+  storyHref?: string;
+}) {
   const t = useTranslations('landing3d.day');
   const raw = useLocale();
   const locale: Locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
@@ -56,7 +61,9 @@ export const AzSection = memo(function AzSection() {
         >
           {t('az.title')}
         </h2>
-        <p className="mt-2 text-sm text-[color:var(--text-muted)]">{t('az.body')}</p>
+        <p className="mt-2 text-sm text-[color:var(--text-muted)]">
+          {t(storyHref ? 'az.bodyElsewhere' : 'az.body')}
+        </p>
       </div>
       {/* The big word: the cards cover its lower half and blur it, like the pricing's. */}
       <p
@@ -67,7 +74,7 @@ export const AzSection = memo(function AzSection() {
       </p>
       <div className="relative mx-auto -mt-[11vw] grid max-w-6xl gap-4 sm:-mt-20 md:grid-cols-2 lg:-mt-24 lg:gap-5">
         {FEATURE_GROUPS.map((g, i) => (
-          <GroupCard key={g} group={g} featured={i === 0} locale={locale} />
+          <GroupCard key={g} group={g} featured={i === 0} locale={locale} storyHref={storyHref} />
         ))}
       </div>
     </section>
@@ -78,10 +85,12 @@ function GroupCard({
   group,
   featured,
   locale,
+  storyHref,
 }: {
   group: FeatureGroup;
   featured: boolean;
   locale: Locale;
+  storyHref: string;
 }) {
   const t = useTranslations('landing3d.day');
   const tp = useTranslations('landing3d.day.pricing');
@@ -157,7 +166,7 @@ function GroupCard({
                   style={{ '--i': i - LATE_FROM } as CSSProperties}
                 >
                   <a
-                    href={`#beat-${firstBeat(f.id)}`}
+                    href={`${storyHref}#beat-${firstBeat(f.id)}`}
                     tabIndex={!open && folds && i >= LATE_FROM ? -1 : undefined}
                     className="group/row flex items-start gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--brand-silver)_7%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--brand-silver)_7%,transparent)]"
                   >

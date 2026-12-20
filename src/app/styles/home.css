@@ -1,0 +1,329 @@
+/*
+ * The home page (ADR 0073): a SaaS landing page after the founder's reference (nory.ai) in the founder's
+ * three colours. Sections are panels with rounded tops that slide over the one before, each in one of four
+ * grounds: grey, yellow, white (the landing page may use white, ADR 0056) and a pale silver.
+ * Scoped to `.home`, so nothing here reaches the app.
+ */
+.home {
+  --home-grey: var(--brand-grey);
+  --home-silver: var(--brand-silver);
+  --home-yellow: var(--brand-yellow);
+  --home-paper: var(--white);
+  --home-pale: color-mix(in srgb, var(--brand-silver) 45%, var(--white));
+  --home-ink-soft: color-mix(in srgb, var(--brand-grey) 78%, var(--white));
+  font-family: var(--font-home-text), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  background: var(--home-grey);
+  color: var(--home-silver);
+  overflow-x: clip;
+}
+
+.home-display {
+  font-family: var(--font-home-display), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.home-display-soft {
+  font-family: var(--font-home-display), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 108%;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+:lang(bn) .home-display,
+:lang(bn) .home-display-soft {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* The panels. */
+.home-panel {
+  position: relative;
+  margin-top: -2rem;
+  border-radius: 2rem 2rem 0 0;
+  padding: 6rem 1.25rem 7rem;
+}
+@media (min-width: 640px) {
+  .home-panel {
+    padding: 7.5rem 2rem 9rem;
+  }
+}
+.home-grey {
+  background: var(--home-grey);
+  color: var(--home-silver);
+}
+.home-yellow {
+  background: var(--home-yellow);
+  color: var(--home-grey);
+}
+.home-white {
+  background: var(--home-paper);
+  color: var(--home-grey);
+}
+.home-pale {
+  background: var(--home-pale);
+  color: var(--home-grey);
+}
+.home-muted {
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+/* The top: a thin note above the bar. */
+.home-announce {
+  background: var(--home-silver);
+  color: var(--home-grey);
+}
+.home-nav {
+  background: color-mix(in srgb, var(--home-grey) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid color-mix(in srgb, var(--home-silver) 10%, transparent);
+}
+
+/* Buttons: yellow is the one to press; the other is a quiet outline. */
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  font-size: 1rem;
+  transition:
+    translate 0.4s var(--ease-spring),
+    background-color 0.2s var(--ease-smooth),
+    box-shadow 0.3s var(--ease-smooth);
+}
+.home-btn:hover {
+  translate: 0 -2px;
+}
+.home-btn:active {
+  translate: 0 1px;
+}
+.home-btn:focus-visible {
+  outline: 2px solid var(--home-yellow);
+  outline-offset: 3px;
+}
+.home-btn-solid {
+  background: var(--home-yellow);
+  color: var(--home-grey);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--home-yellow) 70%, transparent);
+}
+.home-btn-solid:hover {
+  background: color-mix(in srgb, var(--home-yellow) 88%, var(--white));
+}
+.home-btn-ghost {
+  border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+  color: inherit;
+}
+.home-btn-ghost:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.home-btn-dark {
+  background: var(--home-grey);
+  color: var(--home-silver);
+}
+.home-btn-dark:hover {
+  background: color-mix(in srgb, var(--home-grey) 85%, var(--home-silver));
+}
+
+.home-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--home-silver) 10%, var(--home-grey));
+  border: 1px solid color-mix(in srgb, var(--home-silver) 16%, transparent);
+}
+
+/* The hero's frame: the product video goes here when the founder sends it; until then, a still of the app. */
+.home-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      120% 90% at 70% 0%,
+      color-mix(in srgb, var(--home-yellow) 22%, var(--home-pale)) 0%,
+      var(--home-pale) 55%
+    ),
+    var(--home-pale);
+  color: var(--home-grey);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--home-silver) 20%, transparent),
+    0 40px 90px -40px color-mix(in srgb, var(--home-yellow) 45%, transparent);
+}
+@media (max-width: 639px) {
+  .home-frame {
+    aspect-ratio: 4 / 5;
+  }
+}
+.home-card {
+  background: var(--home-paper);
+  color: var(--home-grey);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--home-grey) 6%, transparent),
+    0 18px 40px -20px color-mix(in srgb, var(--home-grey) 45%, transparent);
+}
+.home-float {
+  animation: home-float 6s ease-in-out infinite;
+}
+.home-float-late {
+  animation: home-float 7s ease-in-out 1.2s infinite;
+}
+@keyframes home-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* The countries band runs by itself. */
+.home-marquee {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--home-grey) 10%,
+    var(--home-grey) 90%,
+    transparent
+  );
+}
+.home-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: home-marquee 38s linear infinite;
+}
+@keyframes home-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* The AI crew: cards on the grey that light up their rim on hover. */
+.home-crew {
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--home-silver) 6%, var(--home-grey));
+  border: 1px solid color-mix(in srgb, var(--home-silver) 12%, transparent);
+  transition:
+    border-color 0.3s var(--ease-smooth),
+    translate 0.45s var(--ease-spring);
+}
+.home-crew:hover {
+  border-color: color-mix(in srgb, var(--home-yellow) 70%, transparent);
+  translate: 0 -4px;
+}
+.home-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: var(--home-yellow);
+  color: var(--home-grey);
+}
+
+/* "Why owners switch": a big drawing made of shapes in the three colours. */
+.home-art {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 1.5rem;
+  background: var(--home-pale);
+  overflow: hidden;
+}
+.home-art-disc {
+  position: absolute;
+  border-radius: 999px;
+}
+
+/* The numbers band: big thin figures over a rule, like the reference. */
+.home-stat {
+  border-top: 1.5px solid var(--home-grey);
+}
+.home-stat-figure {
+  font-family: var(--font-home-display), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 112%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* The platform tabs. */
+.home-tab {
+  border-radius: 1rem;
+  text-align: start;
+  transition:
+    background-color 0.25s var(--ease-smooth),
+    color 0.25s var(--ease-smooth);
+}
+.home-tab[aria-selected='true'] {
+  background: var(--home-grey);
+  color: var(--home-silver);
+}
+.home-tab[aria-selected='false']:hover {
+  background: color-mix(in srgb, var(--home-grey) 7%, transparent);
+}
+.home-tab:focus-visible {
+  outline: 2px solid var(--home-grey);
+  outline-offset: 2px;
+}
+.home-tabpanel {
+  animation: home-panel-in 0.5s var(--ease-smooth) both;
+}
+@keyframes home-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+.home-news {
+  border-radius: 1.25rem;
+  background: var(--home-pale);
+  transition: translate 0.45s var(--ease-spring);
+}
+.home-news:hover {
+  translate: 0 -4px;
+}
+
+/* The hero comes in one line after another. */
+.home-rise {
+  animation: home-rise 0.8s var(--ease-smooth) both;
+}
+.home-rise-1 {
+  animation-delay: 80ms;
+}
+.home-rise-2 {
+  animation-delay: 160ms;
+}
+.home-rise-3 {
+  animation-delay: 240ms;
+}
+.home-rise-4 {
+  animation-delay: 340ms;
+}
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-float,
+  .home-float-late,
+  .home-marquee-track,
+  .home-rise,
+  .home-tabpanel {
+    animation: none;
+  }
+  .home-btn,
+  .home-crew,
+  .home-news {
+    transition: none;
+  }
+}

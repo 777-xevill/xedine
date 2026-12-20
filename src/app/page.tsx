@@ -1,13 +1,20 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { DayPage } from '@/components/landing-3d/day-page';
-import { SiteFooter } from '@/components/landing-3d/site-footer';
+import { getTranslations } from 'next-intl/server';
+import { HomePage } from '@/components/home/home-page';
 import { createClient } from '@/lib/db/supabase-server';
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('home.meta');
+  return { title: { absolute: t('title') }, description: t('description') };
+}
+
 /**
- * The home page is one day in a café with Xedine, in real-time 3D (ADR 0064, step 4, the founder's choice
- * 2026-11-18). Someone already signed in goes straight to their restaurant.
+ * The home page is a plain SaaS landing page that opens at once (ADR 0073, the founder's choice 2026-12-21:
+ * the 3D day took about 4 s); the 3D café day is one tap away on /3d. Someone already signed in goes
+ * straight to their restaurant.
  */
-export default async function HomePage() {
+export default async function Home() {
   const supabase = await createClient();
   const {
     data: { user },
@@ -23,7 +30,5 @@ export default async function HomePage() {
     redirect(first ? `/${first.slug}` : '/onboarding');
   }
 
-  // The end of the page: a last ask, the footer's columns and the privacy and terms links (Google and Meta
-  // check them for sign-in).
-  return <DayPage footer={<SiteFooter />} />;
+  return <HomePage />;
 }

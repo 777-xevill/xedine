@@ -1,0 +1,39 @@
+# 0073: The home page is a landing page; the 3D café has its own page
+
+Date: 2026-12-21 · Status: accepted (the founder's choice) · Changes: ADR 0064 step 4
+
+## Context
+Since ADR 0064 the home page (xedine.org `/`) was one day in a café in real-time 3D. The founder: "whenever I
+open the website it loads for 4 seconds, which is not good for my branding". Measured on a slowed phone
+(1.6 Mbps, 150 ms, CPU ×4): the 3D home finished loading in 8.6–9.2 s and fetched 2.2 MB. The founder wants
+the home page to be a SaaS landing page "like nory.ai", with the 3D as another option, the same pricing,
+and a motion graphics video he will send later.
+
+## Decision
+1. **`/` is a SaaS landing page** (`src/components/home/home-page.tsx`) laid out after nory.ai:
+   a note above the bar → a sticky bar → a centred hero (two badges, a title with its last words in yellow,
+   two buttons, a big frame) → panels with rounded tops that slide over the one before: a countries band
+   (yellow), the AI crew (grey), "why owners switch" (white), true facts in big figures (yellow),
+   "explore the platform" tabs (pale silver), what's new (white), then the same pricing and A–Z list as the
+   3D day, and the same footer. Signed-in visitors still go straight to their restaurant.
+2. **The 3D café day moves to `/3d`**, unchanged (`DayPage` + `SiteFooter`), linked from the bar and the
+   hero's "See the café in 3D" (`prefetch={false}`, so the landing page never loads its code). It is public
+   in `proxy.ts` and listed in the sitemap. The A–Z list's "See it" links go to `/3d#beat-…` from the home page.
+3. **Fonts:** nory.ai uses Sharp Grotesk 20 and Graphik, both paid. We use their closest free cousins from
+   Google Fonts, only inside `.home`: **Archivo** stretched to 118% and weight 800 for titles, **Hanken
+   Grotesk** for reading; Bangla falls back to Noto Sans Bengali. The app keeps Inter (ADR 0063).
+4. **Colours stay grey, silver and yellow** (non-negotiable 9); white and a pale silver only for the landing
+   page's light panels (allowed since ADR 0056). Styles in `src/app/styles/home.css`, scoped to `.home`.
+5. **No made-up proof.** nory.ai's rating badge, customer logos, results (97%, 100+ hours) and quotes have no
+   Xedine equivalent yet (no pilot restaurant), so they are replaced by true facts: 10 countries, 2 languages,
+   the free days, an offline till, and real shipped features. Add real ones when a restaurant agrees.
+6. **The hero video:** `HERO_VIDEO` in `home-page.tsx` (16:9, muted, looping, from `public/`). Until it is set
+   the frame shows a still made of the app's own cards, with no figures in it.
+
+## Result
+Same slowed phone: the landing page is fully loaded in ~2.8 s with 476 KB (first paint ~1.9 s); the 3D home
+was 8.6–9.2 s and 2.2 MB.
+
+## Words
+New `home` namespace in `en.json` and `bn.json`; `landing3d.day.az.bodyElsewhere` for the A–Z list away from
+the story. The page sends the client only `common` and `landing3d.day` (pricing and A–Z).

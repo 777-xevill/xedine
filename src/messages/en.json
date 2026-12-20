@@ -6107,6 +6107,7 @@
       "az": {
         "title": "Everything Xedine does, A to Z",
         "body": "Every feature in the story, and where it appeared.",
+        "bodyElsewhere": "Every feature, and where to see it in the 3D café.",
         "seeIt": "See it",
         "word": "A–Z",
         "count": "{n} features",
@@ -6222,5 +6223,165 @@
     "moreLimits": "The daily AI allowance and X7's questions this week are the limits. Your branches and price are on Billing.",
     "x7Title": "X7 this week",
     "x7Body": "{used} of {perWeek} X7 questions used. It starts again on {day}."
+  },
+  "home": {
+    "meta": {
+      "title": "Xedine: the AI that finds where your restaurant loses money",
+      "description": "Till, stock, profit and customers in one place. Xedine shows where money leaks, with proof, and what to do next. Bangla and English."
+    },
+    "announce": "New: X7, the AI that answers hard questions and makes changes with one tap.",
+    "announceLink": "See what it does",
+    "nav": {
+      "platform": "Platform",
+      "ai": "AI crew",
+      "pricing": "Pricing",
+      "cafe3d": "3D café",
+      "menu": "Menu"
+    },
+    "hero": {
+      "badge": "AI restaurant system",
+      "badgeTag": "Bangla + English",
+      "titleLead": "Your profit’s",
+      "titleAccent": "missing ingredient.",
+      "body": "Xedine runs your till, counts your stock by itself and finds where money is leaking, with proof from your own records and the next step to fix it. One branch or many.",
+      "start": "Start free for {days} days",
+      "cafe3d": "See the café in 3D",
+      "note": "No card needed · Cancel any time"
+    },
+    "mock": {
+      "brief": "Morning brief",
+      "briefTime": "7:30 AM",
+      "briefBody": "Good morning. 3 things need you today.",
+      "leakTag": "Money leak",
+      "leakTitle": "Chicken used above the recipes",
+      "leakBody": "Proof: yesterday’s sales and stock count.",
+      "stockTag": "Stock Guard",
+      "stockTitle": "Rice runs out Friday",
+      "stockBody": "Added to tomorrow’s bazar list.",
+      "askTag": "Ask Xedine",
+      "askQuestion": "Which dish makes me the most profit?",
+      "tillTag": "Till",
+      "tillBody": "Order sent to the kitchen"
+    },
+    "band": {
+      "title": "Made for restaurants in {count} countries"
+    },
+    "crew": {
+      "eyebrow": "Meet your AI crew",
+      "title": "You close at night. Xedine keeps watching.",
+      "body": "A crew of AI helpers works beside your team: it checks every sale against every recipe, plans the bazar, warns before stock runs out and answers any question about your restaurant, in plain words.",
+      "start": "Start free",
+      "all": "See every feature",
+      "items": {
+        "leaks": {
+          "title": "Leak finder",
+          "body": "Finds money going missing: extra stock used, voids, discounts, unpaid bills. Each one with proof."
+        },
+        "brief": {
+          "title": "Morning brief",
+          "body": "Yesterday in a few lines on your phone, and the one thing to do first today."
+        },
+        "guard": {
+          "title": "Stock Guard",
+          "body": "Counts stock from your sales and recipes, so nobody weighs the shelf. Warns before you run out."
+        },
+        "bazar": {
+          "title": "Bazar planner",
+          "body": "Knows busy days, holidays and rain, and writes tomorrow’s shopping list for you."
+        },
+        "ask": {
+          "title": "Ask Xedine",
+          "body": "Ask like ChatGPT, but it knows your restaurant. It prepares changes you make with one tap."
+        },
+        "safety": {
+          "title": "Food safety",
+          "body": "Dates every batch, keeps expired items off the till and keeps your daily checks."
+        }
+      }
+    },
+    "why": {
+      "title": "Why owners switch to Xedine",
+      "items": {
+        "proof": {
+          "title": "Profit, with proof.",
+          "body": "Every number comes from your own sales, bills and recipes. The AI explains; it never makes up a figure."
+        },
+        "one": {
+          "title": "One system, no blind spots.",
+          "body": "Till, kitchen screen, stock, purchases, staff and customers talk to each other, so nothing falls between apps."
+        },
+        "branches": {
+          "title": "Every branch like your best one.",
+          "body": "See your branches side by side and bring the weak ones up to the level of your best."
+        }
+      }
+    },
+    "facts": {
+      "title": "Built the way a restaurant really works",
+      "cta": "Start free",
+      "countries": "Countries, each in its own money and tax",
+      "languages": "Languages: Bangla and English on every page",
+      "trial": "Days free, with no card",
+      "offline": "The till keeps selling with no internet",
+      "offlineFigure": "Offline"
+    },
+    "platform": {
+      "eyebrow": "Explore the platform",
+      "title": "Everything your restaurant runs on, in one place.",
+      "more": "See every feature",
+      "tabs": {
+        "sell": {
+          "name": "Sell",
+          "title": "A till that never stops",
+          "body": "Take orders on any phone or tablet. They go straight to the kitchen screen and print on 80 or 58 mm paper.",
+          "p1": "Works without internet",
+          "p2": "Kitchen screen with minutes per table",
+          "p3": "Discount codes only your managers know"
+        },
+        "stock": {
+          "name": "Stock",
+          "title": "Stock that counts itself",
+          "body": "Every dish takes its ingredients off the shelf as it sells. Type the bazar like you talk, or send it on Telegram.",
+          "p1": "Bazar by chat on Telegram",
+          "p2": "Every gram over the recipe shown as a loss",
+          "p3": "Waste and staff food on their own lines"
+        },
+        "profit": {
+          "name": "Profit",
+          "title": "Know what every dish earns",
+          "body": "Profit per dish, leaks with proof and a forecast that knows the weather and holidays.",
+          "p1": "Profit on every dish",
+          "p2": "Leaks with proof and the next step",
+          "p3": "Forecast with weather and holidays"
+        },
+        "guests": {
+          "name": "Customers",
+          "title": "Guests who come back",
+          "body": "One QR per table: the menu with food facts, games, the member card and a private complaint box.",
+          "p1": "Member card and points",
+          "p2": "Offers on your customers’ phones",
+          "p3": "Google reviews and complaints on one page"
+        },
+        "team": {
+          "name": "Team",
+          "title": "A team that runs like clockwork",
+          "body": "Each person sees only what their job needs. Money stays with the owner.",
+          "p1": "Attendance and private notes",
+          "p2": "Daily checks and food safety",
+          "p3": "Every void and refund recorded"
+        }
+      }
+    },
+    "news": {
+      "eyebrow": "Fresh from the kitchen",
+      "title": "What’s new in Xedine",
+      "tag": "New feature",
+      "items": {
+        "x7": "X7: the strongest AI for hard questions",
+        "weather": "The forecast now knows the weather",
+        "card": "Member cards scanned at the till",
+        "food": "Calories and allergens on the table menu"
+      }
+    }
   }
 }

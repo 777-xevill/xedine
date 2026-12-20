@@ -4,6 +4,7 @@
 @import './styles/customer.css';
 @import './styles/till.css';
 @import './styles/landing-3d.css';
+@import './styles/home.css';
 
 /*
  * Brand tokens (docs/BRAND.md, ADR 0063). The founder's three colours and nothing else: grey is the

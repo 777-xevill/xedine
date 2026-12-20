@@ -36,6 +36,8 @@ const PUBLIC_PREFIXES = [
   '/refund',
   // The hidden look test of the landing page's 3D character (ADR 0064), before it replaces the landing page.
   '/landing-preview',
+  // The 3D café day (ADR 0064): its own page since the home page became a plain landing page (ADR 0073).
+  '/3d',
 ];
 
 export async function proxy(request: NextRequest) {

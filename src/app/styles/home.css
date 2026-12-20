@@ -339,3 +339,41 @@
 .home :is(#pricing, #everything, #main) {
   scroll-margin-top: 4.5rem;
 }
+
+/* The film's buttons. The big play button waits a moment, so a visit where the film starts by itself never
+   sees it flash. */
+.home-film-play {
+  background: var(--home-yellow);
+  color: var(--home-grey);
+  box-shadow: 0 18px 50px -12px color-mix(in srgb, var(--home-grey) 70%, transparent);
+  animation: home-film-in 0.4s var(--ease-smooth) 0.9s both;
+  transition: scale 0.3s var(--ease-spring);
+}
+.home-film-play:hover {
+  scale: 1.06;
+}
+.home-film-sound {
+  animation: home-film-in 0.5s var(--ease-smooth) both;
+}
+.home-film-toggle {
+  background: color-mix(in srgb, var(--home-grey) 75%, transparent);
+  color: var(--home-silver);
+  backdrop-filter: blur(8px);
+}
+.home-film-play:focus-visible,
+.home-film-toggle:focus-visible {
+  outline: 2px solid var(--home-yellow);
+  outline-offset: 3px;
+}
+@keyframes home-film-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-film-play,
+  .home-film-sound {
+    animation: none;
+  }
+}

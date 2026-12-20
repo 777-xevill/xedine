@@ -116,8 +116,9 @@ export const config = {
   matcher: [
     // sw.js must load even after the session expires: a redirected service-worker script fails.
     // The landing page's 3D files (ADR 0064) are public, static and fetched by every visitor.
+    // Films (.mp4, the home page's, ADR 0073) are public too.
     // The web manifest and /.well-known/assetlinks.json (ADR 0065) must load signed out: Chrome and
     // Google Play read them to trust the Android app.
-    '/((?!_next/static|_next/image|favicon.ico|sw\\.js|offline\\.html|brand/|landing/|\\.well-known/|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|glb|ktx2)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|sw\\.js|offline\\.html|brand/|landing/|\\.well-known/|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|glb|ktx2|mp4)$).*)',
   ],
 };

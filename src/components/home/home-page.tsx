@@ -34,15 +34,20 @@ import { DEFAULT_LOCALE, formatNumber, isLocale } from '@/lib/i18n/format';
 import { cn } from '@/lib/utils';
 import { countryName, TARGET_COUNTRIES } from '@/modules/social/culture';
 import { homeDisplay, homeText } from './fonts';
-import { HeroVideo } from './hero-video';
+import { HeroVideo, type HeroFilm } from './hero-video';
 import { PhoneMenu } from './phone-menu';
 import { PlatformTabs } from './platform-tabs';
 
 /**
- * The product video for the hero frame (16:9, muted, looping), in `public/`. The founder will send a motion
- * graphics film; until then the frame shows a still made of the app's own cards.
+ * The founder's film for the hero frame (16:9, music and voice, 52 s), made in E:\Editing and encoded for the
+ * web into `public/home/` (1080p 5 MB, 720p 2.6 MB). A new cut gets a new name (r07…): the files are cached a
+ * year. `null` brings back the still made of the app's own cards.
  */
-const HERO_VIDEO: { src: string; poster: string } | null = null;
+const HERO_VIDEO: HeroFilm | null = {
+  wide: '/home/xedine-film-r06-1080.mp4',
+  small: '/home/xedine-film-r06-720.mp4',
+  poster: '/home/xedine-film-r06-poster.webp',
+};
 
 /**
  * xedine.org's home page (ADR 0073): a SaaS landing page after the founder's reference (nory.ai), in grey,
@@ -440,7 +445,16 @@ function HeroFrame({ t, name }: { t: T; name: string }) {
   if (HERO_VIDEO)
     return (
       <div className="home-frame home-frame-film">
-        <HeroVideo src={HERO_VIDEO.src} poster={HERO_VIDEO.poster} />
+        <HeroVideo
+          film={HERO_VIDEO}
+          words={{
+            withSound: t('film.withSound'),
+            mute: t('film.mute'),
+            unmute: t('film.unmute'),
+            play: t('film.play'),
+            label: t('film.label'),
+          }}
+        />
       </div>
     );
   return (

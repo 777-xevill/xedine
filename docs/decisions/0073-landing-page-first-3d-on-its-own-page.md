@@ -27,8 +27,14 @@ and a motion graphics video he will send later.
 5. **No made-up proof.** nory.ai's rating badge, customer logos, results (97%, 100+ hours) and quotes have no
    Xedine equivalent yet (no pilot restaurant), so they are replaced by true facts: 10 countries, 2 languages,
    the free days, an offline till, and real shipped features. Add real ones when a restaurant agrees.
-6. **The hero video:** `HERO_VIDEO` in `home-page.tsx` (16:9, muted, looping, from `public/`). Until it is set
-   the frame shows a still made of the app's own cards, with no figures in it.
+6. **The hero film** (the founder's `xedine-one-of-one-16x9-r06-song`, 52 s, music and voice, 2026-12-21):
+   encoded from E:\Editing (never edited there) into `public/home/` as 1080p (5 MB) and 720p (2.6 MB) H.264
+   with faststart, and a webp poster (the closing logo frame, 20 KB). `HERO_VIDEO` in `home-page.tsx`;
+   `HeroVideo` loads nothing with the page, then starts muted (browsers never start sound alone) with a
+   "Play with sound" button that restarts it with sound, then a mute toggle. 720p on small screens or a link
+   under 3 Mbps; Data Saver, 2G/3G or reduced motion wait on the poster with a play button. A new cut gets a
+   new file name (r07…): `/home/*` is cached a year (`public/_headers`). `.mp4` is outside the sign-in guard
+   (`proxy.ts` matcher), or the film was redirected to /sign-in.
 
 ## Result
 Same slowed phone, three runs each (new page on a local production build, the 3D home on the live site):

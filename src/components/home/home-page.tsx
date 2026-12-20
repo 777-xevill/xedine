@@ -448,7 +448,6 @@ function HeroFrame({ t, name }: { t: T; name: string }) {
         <HeroVideo
           film={HERO_VIDEO}
           words={{
-            withSound: t('film.withSound'),
             mute: t('film.mute'),
             unmute: t('film.unmute'),
             play: t('film.play'),

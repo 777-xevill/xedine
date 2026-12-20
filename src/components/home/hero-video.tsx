@@ -11,7 +11,7 @@ export type HeroFilm = {
   poster: string;
 };
 
-type Words = { withSound: string; mute: string; unmute: string; play: string; label: string };
+type Words = { mute: string; unmute: string; play: string; label: string };
 
 type Connection = { saveData?: boolean; effectiveType?: string; downlink?: number };
 const connection = () => (navigator as Navigator & { connection?: Connection }).connection;
@@ -34,8 +34,8 @@ function pickSource(video: HTMLVideoElement, film: HeroFilm) {
 
 /**
  * The hero's film (ADR 0073), with the founder's music and voice. Browsers never start sound by themselves,
- * so the film starts muted once the page is up, with a big "Play with sound" button that starts it again
- * from the top with sound; after that a small button mutes and unmutes. Nothing of it loads with the page:
+ * so the film starts muted once the page is up, with a small speaker button in its corner: the first tap
+ * starts it again from the top with sound, later taps mute and unmute. Nothing of it loads with the page:
  * the poster shows first, then the 720p file on small screens or the 1080p one on wide ones. On Data Saver,
  * a 2G/3G link or reduced motion it waits on its poster with a play button.
  */
@@ -74,6 +74,7 @@ export function HeroVideo({ film, words }: { film: HeroFilm; words: Words }) {
   const toggle = () => {
     const video = ref.current;
     if (!video) return;
+    if (!heard) return playWithSound();
     video.muted = !video.muted;
     setMuted(video.muted);
   };
@@ -99,17 +100,7 @@ export function HeroVideo({ film, words }: { film: HeroFilm; words: Words }) {
           <Play className="ms-1 size-8 fill-current sm:size-10" aria-hidden />
         </button>
       ) : null}
-      {started && !heard ? (
-        <button
-          type="button"
-          onClick={playWithSound}
-          className="home-btn home-btn-solid home-film-sound absolute start-3 bottom-3 min-h-10 px-4 text-sm sm:start-5 sm:bottom-5 sm:min-h-12 sm:text-base"
-        >
-          <Volume2 className="size-4 sm:size-5" aria-hidden />
-          {words.withSound}
-        </button>
-      ) : null}
-      {heard ? (
+      {started ? (
         <button
           type="button"
           onClick={toggle}

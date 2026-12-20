@@ -6384,7 +6384,6 @@
       }
     },
     "film": {
-      "withSound": "Play with sound",
       "mute": "Mute",
       "unmute": "Sound on",
       "play": "Play the film",

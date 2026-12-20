@@ -352,12 +352,11 @@
 .home-film-play:hover {
   scale: 1.06;
 }
-.home-film-sound {
-  animation: home-film-in 0.5s var(--ease-smooth) both;
-}
 .home-film-toggle {
   background: color-mix(in srgb, var(--home-grey) 75%, transparent);
   color: var(--home-silver);
+  border: 1px solid color-mix(in srgb, var(--home-silver) 35%, transparent);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--home-grey) 80%, transparent);
   backdrop-filter: blur(8px);
 }
 .home-film-play:focus-visible,
@@ -372,8 +371,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-film-play,
-  .home-film-sound {
+  .home-film-play {
     animation: none;
   }
 }

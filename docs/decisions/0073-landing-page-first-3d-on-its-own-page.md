@@ -30,8 +30,9 @@ and a motion graphics video he will send later.
 6. **The hero film** (the founder's `xedine-one-of-one-16x9-r06-song`, 52 s, music and voice, 2026-12-21):
    encoded from E:\Editing (never edited there) into `public/home/` as 1080p (5 MB) and 720p (2.6 MB) H.264
    with faststart, and a webp poster (the closing logo frame, 20 KB). `HERO_VIDEO` in `home-page.tsx`;
-   `HeroVideo` loads nothing with the page, then starts muted (browsers never start sound alone) with a
-   "Play with sound" button that restarts it with sound, then a mute toggle. 720p on small screens or a link
+   `HeroVideo` loads nothing with the page, then starts muted (browsers never start sound alone) with a small
+   speaker button in its corner (the founder, 2026-12-21: no big button over the film): the first tap restarts
+   it with sound, later taps mute and unmute. 720p on small screens or a link
    under 3 Mbps; Data Saver, 2G/3G or reduced motion wait on the poster with a play button. A new cut gets a
    new file name (r07…): `/home/*` is cached a year (`public/_headers`). `.mp4` is outside the sign-in guard
    (`proxy.ts` matcher), or the film was redirected to /sign-in. Cloudflare's static assets ignore byte ranges (always

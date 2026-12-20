@@ -34,7 +34,10 @@ and a motion graphics video he will send later.
    "Play with sound" button that restarts it with sound, then a mute toggle. 720p on small screens or a link
    under 3 Mbps; Data Saver, 2G/3G or reduced motion wait on the poster with a play button. A new cut gets a
    new file name (r07…): `/home/*` is cached a year (`public/_headers`). `.mp4` is outside the sign-in guard
-   (`proxy.ts` matcher), or the film was redirected to /sign-in.
+   (`proxy.ts` matcher), or the film was redirected to /sign-in. Cloudflare's static assets ignore byte ranges (always
+   200, no Accept-Ranges) and iPhone Safari will not play such a video, so the film is served by
+   `src/app/film/[file]/route.ts`: it reads the file through the `ASSETS` binding and answers 206 / 416
+   (`src/lib/byte-range.ts`, tested).
 
 ## Result
 Same slowed phone, three runs each (new page on a local production build, the 3D home on the live site):

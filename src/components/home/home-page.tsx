@@ -44,8 +44,8 @@ import { PlatformTabs } from './platform-tabs';
  * year. `null` brings back the still made of the app's own cards.
  */
 const HERO_VIDEO: HeroFilm | null = {
-  wide: '/home/xedine-film-r06-1080.mp4',
-  small: '/home/xedine-film-r06-720.mp4',
+  wide: '/film/xedine-film-r06-1080.mp4',
+  small: '/film/xedine-film-r06-720.mp4',
   poster: '/home/xedine-film-r06-poster.webp',
 };
 

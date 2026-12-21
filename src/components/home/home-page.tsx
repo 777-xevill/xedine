@@ -39,14 +39,14 @@ import { PhoneMenu } from './phone-menu';
 import { PlatformTabs } from './platform-tabs';
 
 /**
- * The founder's film for the hero frame (16:9, music and voice, 52 s), made in E:\Editing and encoded for the
- * web into `public/home/` (1080p 5 MB, 720p 2.6 MB). A new cut gets a new name (r07…): the files are cached a
+ * The founder's film for the hero frame (16:9, music and voice, 25 s), made in E:\Editing and encoded for the
+ * web into `public/home/` (1080p 4.2 MB, 720p 2 MB). A new cut gets a new name (r15…): the files are cached a
  * year. `null` brings back the still made of the app's own cards.
  */
 const HERO_VIDEO: HeroFilm | null = {
-  wide: '/film/xedine-film-r06-1080.mp4',
-  small: '/film/xedine-film-r06-720.mp4',
-  poster: '/home/xedine-film-r06-poster.webp',
+  wide: '/film/xedine-film-r14-1080.mp4',
+  small: '/film/xedine-film-r14-720.mp4',
+  poster: '/home/xedine-film-r14-poster.webp',
 };
 
 /**
@@ -214,22 +214,22 @@ export async function HomePage() {
 
       <main id="main">
         {/* Hero */}
-        <section className="relative px-4 pt-14 pb-24 text-center sm:px-6 sm:pt-20 sm:pb-32">
-          <div className="home-rise mx-auto flex w-fit flex-wrap items-center justify-center gap-2">
+        <section className="home-hero relative px-4 pb-24 text-center sm:px-6 sm:pb-32">
+          <div className="home-hero-badges home-rise mx-auto flex w-fit flex-wrap items-center justify-center gap-2">
             <span className="home-badge">
               <Sparkles className="size-3.5 text-[color:var(--home-yellow)]" aria-hidden />
               {t('hero.badge')}
             </span>
             <span className="home-badge">{t('hero.badgeTag')}</span>
           </div>
-          <h1 className="home-display home-rise home-rise-1 mx-auto mt-7 max-w-4xl text-[2.6rem] sm:text-6xl lg:text-7xl">
+          <h1 className="home-display home-hero-title home-rise home-rise-1 mx-auto max-w-4xl">
             {t('hero.titleLead')}{' '}
             <span className="text-[color:var(--home-yellow)]">{t('hero.titleAccent')}</span>
           </h1>
-          <p className="home-rise home-rise-2 mx-auto mt-6 max-w-2xl text-lg leading-relaxed opacity-85 sm:text-xl">
+          <p className="home-rise home-rise-2 mx-auto mt-4 max-w-2xl text-base leading-relaxed opacity-85 sm:mt-5 sm:max-w-3xl sm:text-lg">
             {t('hero.body')}
           </p>
-          <div className="home-rise home-rise-3 mt-9 flex flex-wrap justify-center gap-3">
+          <div className="home-rise home-rise-3 mt-6 flex flex-wrap justify-center gap-3 sm:mt-7">
             <Link href="/sign-up" className="home-btn home-btn-solid">
               {t('hero.start', { days: n(days) })}
               <ArrowRight className="size-4" aria-hidden />
@@ -239,9 +239,9 @@ export async function HomePage() {
               {t('hero.cafe3d')}
             </Link>
           </div>
-          <p className="home-rise home-rise-3 mt-4 text-sm opacity-65">{t('hero.note')}</p>
+          <p className="home-rise home-rise-3 mt-3 text-sm opacity-65">{t('hero.note')}</p>
 
-          <div className="home-rise home-rise-4 mx-auto mt-14 max-w-5xl sm:mt-16">
+          <div className="home-hero-film home-rise home-rise-4 mx-auto max-w-5xl">
             <HeroFrame t={t} name={tc('appName')} />
           </div>
         </section>

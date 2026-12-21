@@ -27,9 +27,12 @@ and a motion graphics video he will send later.
 5. **No made-up proof.** nory.ai's rating badge, customer logos, results (97%, 100+ hours) and quotes have no
    Xedine equivalent yet (no pilot restaurant), so they are replaced by true facts: 10 countries, 2 languages,
    the free days, an offline till, and real shipped features. Add real ones when a restaurant agrees.
-6. **The hero film** (the founder's `xedine-one-of-one-16x9-r06-song`, 52 s, music and voice, 2026-12-21):
-   encoded from E:\Editing (never edited there) into `public/home/` as 1080p (5 MB) and 720p (2.6 MB) H.264
-   with faststart, and a webp poster (the closing logo frame, 20 KB). `HERO_VIDEO` in `home-page.tsx`;
+6. **The hero film** (the founder's `xedine-flow-16x9-r14-song`, 25 s, music and voice, 2026-12-21; it replaced
+   the first cut, `xedine-one-of-one-16x9-r06-song`, the same day): encoded from E:\Editing (never edited there)
+   into `public/home/` as 1080p (4.2 MB) and 720p (2 MB) H.264 with faststart, and a webp poster (the opening
+   logo frame, 20 KB). The hero is sized by screen height too (`.home-hero*` in `home.css`; short screens drop
+   the two badges), so about half the film or more shows before any scroll: 1280×720 49%, 1366×768 51%,
+   1440×900 58%, 375×667 50%, 360×740 92%, 390×844 all of it. `HERO_VIDEO` in `home-page.tsx`;
    `HeroVideo` loads nothing with the page, then starts muted (browsers never start sound alone) with a small
    speaker button in its corner (the founder, 2026-12-21: no big button over the film): the first tap restarts
    it with sound, later taps mute and unmute. 720p on small screens or a link

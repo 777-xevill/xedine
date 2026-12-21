@@ -328,6 +328,47 @@
   }
 }
 
+/* The hero is sized by the screen's height as well as its width, so about half the film shows before any
+   scroll on a laptop (1366×768, 1280×720) and on a phone (360×740, 375×667) alike. Short screens drop the two
+   small badges first; nothing else is hidden. */
+.home-hero {
+  padding-top: clamp(1.25rem, 3.5vh, 3.5rem);
+}
+.home-hero-title {
+  margin-top: clamp(1rem, 2.6vh, 1.75rem);
+  font-size: min(2.6rem, 10.4vw);
+}
+.home-hero-film {
+  margin-top: clamp(1.5rem, 3.5vh, 3rem);
+}
+@media (min-width: 640px) {
+  .home-hero {
+    padding-top: clamp(1.75rem, 5vh, 4.5rem);
+  }
+  .home-hero-title {
+    font-size: clamp(2.75rem, min(7.4vh, 7.6vw), 4.5rem);
+  }
+  .home-hero-film {
+    margin-top: clamp(1.75rem, 4.5vh, 4rem);
+  }
+}
+@media (max-height: 760px) and (max-width: 639px), (max-height: 820px) and (min-width: 640px) {
+  .home-hero-badges {
+    display: none;
+  }
+  .home-hero-title {
+    margin-top: 0;
+  }
+}
+@media (max-height: 740px) and (min-width: 640px) {
+  .home-hero {
+    padding-top: 1.25rem;
+  }
+  .home-hero-film {
+    margin-top: 1.5rem;
+  }
+}
+
 /* A film keeps its 16:9 on phones too, so nothing of it is cut off. */
 @media (max-width: 639px) {
   .home-frame.home-frame-film {

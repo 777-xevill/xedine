@@ -198,6 +198,24 @@ describe('plans and billing', () => {
     expect(audit.map((a) => a.ref)).toEqual(['msg_1']);
   });
 
+  it('Creem sets the plan through the service role only, safely twice, and audits the customer (ADR 0074)', async () => {
+    const sql = 'select public.creem_set_subscription($1, $2, $3, $4, $5, $6) as r';
+    const args = [org.id, 'starter', 'active', '2027-03-22', 'evt_c1/sub_c1', 'cust_c1'];
+    for (const who of [org.owner, operator]) {
+      const denied = await asUser(who, (s) => s.attempt(sql, args));
+      expect(denied.ok ? 'ok' : denied.code).toBe('42501');
+    }
+    const creem = () => asService((s) => s.q<{ r: string }>(sql, args), { commit: true });
+    expect((await creem())[0]!.r).toBe('set');
+    expect((await creem())[0]!.r).toBe('same');
+    const audit = await admin<Row>(
+      `select after ->> 'creem' as ref, after ->> 'customer' as customer from public.audit_log
+        where org_id = $1 and action = 'subscription.creem'`,
+      [org.id],
+    );
+    expect(audit).toEqual([{ ref: 'evt_c1/sub_c1', customer: 'cust_c1' }]);
+  });
+
   it('billing is for owner and accountant; the admin list is for operators; admins are unreadable', async () => {
     expect(
       (

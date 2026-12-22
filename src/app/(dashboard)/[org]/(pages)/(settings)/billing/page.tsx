@@ -10,6 +10,7 @@ import { SubscribeButtons } from '@/components/subscribe-buttons';
 import { createClient } from '@/lib/db/supabase-server';
 import { formatMoney, formatBps, formatNumber, type Locale } from '@/lib/i18n/format';
 import { now } from '@/lib/time/clock';
+import { creemIsReady } from '@/modules/billing/creem';
 import { orgSeal } from '@/modules/billing/paddle';
 import { getOrgContext } from '@/modules/tenancy/context';
 
@@ -52,19 +53,23 @@ export default async function BillingPage({
   // Starter and Pro cost what the home page says, for the restaurant; only the chain plan is priced per branch.
   const listed = PLANS.find((p) => p.code === (b.plan_code === 'growth' ? 'pro' : b.plan_code));
 
-  // Card checkout through Polar (ADR 0071): used whenever it is set up, and then Paddle's is not shown.
+  // Card checkout through Creem (ADR 0074) when it is set up, otherwise Polar (ADR 0071); with either, Paddle's
+  // is not shown. The same buttons serve both: the server picks the partner.
+  const creemReady = creemIsReady(process.env);
   const polarReady =
-    Boolean(
-      process.env.POLAR_ACCESS_TOKEN &&
-      process.env.POLAR_WEBHOOK_SECRET &&
-      process.env.POLAR_SEAL_SECRET &&
-      process.env.POLAR_PRODUCT_STARTER &&
-      process.env.POLAR_PRODUCT_PRO,
-    ) && !inApp;
+    (creemReady ||
+      Boolean(
+        process.env.POLAR_ACCESS_TOKEN &&
+        process.env.POLAR_WEBHOOK_SECRET &&
+        process.env.POLAR_SEAL_SECRET &&
+        process.env.POLAR_PRODUCT_STARTER &&
+        process.env.POLAR_PRODUCT_PRO,
+      )) &&
+    !inApp;
   // Yearly (25% off, the home page's price) is on sale once both yearly products are set.
-  const yearlyReady = Boolean(
-    process.env.POLAR_PRODUCT_STARTER_YEARLY && process.env.POLAR_PRODUCT_PRO_YEARLY,
-  );
+  const yearlyReady = creemReady
+    ? Boolean(process.env.CREEM_PRODUCT_STARTER_YEARLY && process.env.CREEM_PRODUCT_PRO_YEARLY)
+    : Boolean(process.env.POLAR_PRODUCT_STARTER_YEARLY && process.env.POLAR_PRODUCT_PRO_YEARLY);
   const polarOptions =
     status === 'active'
       ? []
@@ -98,13 +103,13 @@ export default async function BillingPage({
   const { data: who } = await supabase.auth.getUser();
   const startBilling: 'monthly' | 'yearly' =
     who.user?.user_metadata?.plan_billing === 'yearly' ? 'yearly' : 'monthly';
-  // The portal exists only for a restaurant that has paid through Polar (every such change is audited).
+  // The portal exists only for a restaurant that has paid by card (every such change is audited).
   const { count: polarPayments } = polarReady
     ? await supabase
         .from('audit_log')
         .select('id', { count: 'exact', head: true })
         .eq('org_id', ctx.org.id)
-        .eq('action', 'subscription.polar')
+        .in('action', ['subscription.creem', 'subscription.polar'])
     : { count: 0 };
   const hasPayment = (status === 'active' || status === 'past_due') && Boolean(polarPayments);
 
